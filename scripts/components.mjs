@@ -36,7 +36,23 @@ export function gig(m, { foto = true, cabecalho = 'h3' } = {}) {
 </li>`;
 }
 
-export const setlist = (lista, opts = {}) => `<ol class="setlist${opts.compacta ? ' setlist--compacta' : ''}" role="list">\n${lista.map((m) => gig(m, opts)).join('\n')}\n</ol>`;
+/* ------------------------------------------------------------ aviso (férias, evento fechado): linha sem link nem ingresso */
+export function aviso(m, { foto = true, cabecalho = 'h3' } = {}) {
+  const h = cabecalho;
+  return `<li class="gig gig--aviso">
+  <article class="gig__in">
+    <time class="gig__data" datetime="${m.data}"><span class="sr-only">${esc(m.semana)}, ${dataLonga(m)}</span><span class="gig__dia" aria-hidden="true">${m.dia}</span><span class="gig__semana" aria-hidden="true">${esc(m.semanaCurta)}</span><span class="gig__mes" aria-hidden="true">${month(m).slice(0, 3)}</span></time>
+    ${foto ? '<div class="gig__foto gig__foto--aviso" aria-hidden="true"></div>' : ''}
+    <div class="gig__corpo">
+      <${h} class="gig__nome">${esc(m.nome)}</${h}>
+      ${m.sub.length ? `<p class="gig__sub">${m.sub.map((part) => esc(part)).join(' · ')}</p>` : ''}
+    </div>
+    <div class="gig__info"><p class="gig__hora">${esc(m.horario)}</p></div>
+  </article>
+</li>`;
+}
+
+export const setlist = (lista, opts = {}) => `<ol class="setlist${opts.compacta ? ' setlist--compacta' : ''}" role="list">\n${lista.map((m) => (m.aviso ? aviso(m, opts) : gig(m, opts))).join('\n')}\n</ol>`;
 
 /* ------------------------------------------------------------ destaque (próximo show) */
 export function destaque(m, hoje) {

@@ -37,6 +37,12 @@ const initialSchedule = prepareShows(readJSON('data/shows.json'), {
   assetDir: new URL('../src/assets/', import.meta.url),
 });
 const { shows: SHOWS } = initialSchedule;
+// Avisos da agenda (férias coletivas, evento fechado): aparecem na Home e na Agenda, sem página própria nem ingresso.
+const AVISOS = (readJSON('data/shows.json').avisos || []).map((a, i) => {
+  const ok = a && /^\d{4}-\d{2}-\d{2}$/.test(a.date) && /^\d{4}-\d{2}-\d{2}$/.test(a.until || a.date) && typeof a.title === 'string' && a.title.trim();
+  if (!ok) throw new Error(`shows.json: avisos[${i}] inválido (date, until opcional, title obrigatórios)`);
+  return { ...a, until: a.until || a.date };
+}).sort((a, b) => a.date.localeCompare(b.date));
 const showParts = readJSON('templates/show-parts.json');
 
 const SITE_URL = (process.env.SITE_URL || site.site_url_default).replace(/\/$/, '');
@@ -289,6 +295,21 @@ function showView(s, { today, upcomingSlugs }, { destaque = false, hoje = false 
     ingressos: { url: s.tickets_url, rotulo: s.tickets_label },
   };
 }
+const WEEKDAY_FMT = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', weekday: 'long' });
+function avisoView(a) {
+  const [, m, d] = a.date.split('-');
+  const semana = WEEKDAY_FMT.format(new Date(a.date + 'T00:00:00Z')).split('-')[0];
+  const semanaCap = semana.charAt(0).toUpperCase() + semana.slice(1);
+  return { aviso: true, data: a.date, dia: d, mes: Number(m), semana: semanaCap, semanaCurta: semana.slice(0, 3), nome: a.title, titulo: a.title,
+    sub: a.subtitle ? [a.subtitle] : [], horario: a.label || '', categorias: [] };
+}
+const avisosAtivos = (today) => AVISOS.filter((a) => a.until >= today);
+// Junta shows e avisos em ordem de data (aviso antes dos shows do mesmo dia).
+function comAvisos(views, today, { limiteData } = {}) {
+  const avisos = avisosAtivos(today).filter((a) => !limiteData || a.date <= limiteData).map(avisoView);
+  return [...views, ...avisos].sort((x, y) => x.data.localeCompare(y.data) || (y.aviso ? 1 : 0) - (x.aviso ? 1 : 0));
+}
+
 function escolaName(s) {
   if (/^Escola do Jazz$/i.test(s.title.trim())) return s.subtitle.replace(/^com a\s+/i, '').replace(/^./, (c) => c.toUpperCase());
   return splitTitle(s.title)[0];
@@ -314,8 +335,9 @@ function renderHome(schedule) {
   body = body.replace('<!--@chancela-->', C.chancela())
     .replace('<!--@home-hoje-->', openingLink)
     .replace('<!--@home-next-->', next ? C.destaque(showView(next, schedule, { destaque: true, hoje: isToday }), isToday) : '<p class="vazio">Em breve, novas datas na agenda.</p>')
-    .replace('<!--@home-upcoming-->', nextShows.length
-      ? C.setlist(nextShows.map((s) => showView(s, schedule)))
+    .replace('<!--@home-upcoming-->', nextShows.length || avisosAtivos(today).length
+      ? C.setlist(comAvisos(nextShows.map((s) => showView(s, schedule)), today,
+        { limiteData: nextShows.length === 13 ? nextShows.at(-1).date : undefined }))
       : '<p class="vazio">Nenhum show programado no momento.</p>');
   const esc3 = upcoming.filter((s) => s.escola).slice(0, 3);
   body = body.replace('<!--@home-escola-->', esc3.map((s) => fill(T.homeEscola, { ddmm: ddmm(s), name: esc(escolaName(s)), when: esc(escolaWhen(s)) })).join('\n'));
@@ -334,10 +356,10 @@ function renderAgenda(schedule) {
   const { upcoming, upcomingSlugs } = schedule;
   let body = read('pages/agenda.html');
   const months = new Map();
-  for (const show of upcoming) {
-    const key = show.date.slice(0, 7);
+  for (const view of comAvisos(upcoming.map((show) => showView(show, schedule)), schedule.today)) {
+    const key = view.data.slice(0, 7);
     if (!months.has(key)) months.set(key, []);
-    months.get(key).push(showView(show, schedule));
+    months.get(key).push(view);
   }
   const groups = [...months].map(([key, list]) => `<section class="agenda-mes" data-mes aria-labelledby="mes-${key}">
     <h2 class="mes" id="mes-${key}">${MESES[list[0].mes - 1]} ${key.slice(0, 4)}</h2>
@@ -481,6 +503,9 @@ function buildSchedule() {
   const firstTime = buildDate ? -Infinity : buildTime.getTime();
   const dates = new Set();
   const endings = new Map();
+  for (const a of AVISOS) {
+    if (a.until >= firstDay) { dates.add(a.date); dates.add(addDays(a.until, 1)); }
+  }
   for (const show of SHOWS) {
     if (show.date < firstDay) continue;
     dates.add(show.date);
