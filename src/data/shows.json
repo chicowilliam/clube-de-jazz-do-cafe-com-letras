@@ -1927,6 +1927,71 @@
       ],
       "source_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
       "escola": true
+    },
+    {
+      "id": 1415,
+      "slug": "2027-01-19-bracher-quarteto-as-guitarras-de-steve-vai-satriani-holdsworth-e-govan",
+      "date": "2027-01-19",
+      "weekday": "Terça",
+      "title": "Bracher Quarteto: As Guitarras de Steve Vai, Satriani, Holdsworth e Govan",
+      "subtitle": "",
+      "tags": [
+        "Música Instrumental",
+        "Guitarra"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Ingressos",
+          "value": "em breve"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/agenda/",
+      "tickets_label": "Ingressos em breve",
+      "youtube": "3owY8PdWkwk",
+      "image": "/assets/img/shows/1415.jpg",
+      "description": [
+        "O Bracher Quarteto revisita obras de quatro grandes referências da guitarra instrumental (Steve Vai, Joe Satriani, Allan Holdsworth e Guthrie Govan), explorando seus universos sonoros, recursos técnicos e linguagens de improvisação. O repertório reúne composição, virtuosismo, interação e liberdade interpretativa, valorizando tanto a identidade das obras quanto a criação musical. No palco, Bracher combina técnica, espontaneidade e pesquisa, explorando a guitarra como instrumento de criação, interação e improvisação, em um diálogo entre os músicos e o público.",
+        "Gustavo Bracher é guitarrista, violonista, compositor e performer, com uma trajetória marcada pela música instrumental, pela improvisação e pela pesquisa das possibilidades expressivas da guitarra. Sua atuação transita pelo jazz, pela improvisação e pela experimentação sonora. Doutor e mestre em Música – Performance Musical pela Universidade Federal de Minas Gerais (UFMG), desenvolveu pesquisa dedicada à improvisação idiomática no violão e na guitarra elétrica. É bacharel e licenciado em Música pela UFMG, com especializações em performance, educação musical e neurociência.",
+        "Entre suas publicações estão \"O Idiomatismo Composicional de Juarez Moreira no Álbum Riva e Transcrição Comentada de Quatro Peças\" e \"Improvisação Idiomática no Violão e na Guitarra Elétrica: um estudo sobre memória, processamento e psicologia aplicada à improvisação\", derivada da pesquisa de doutorado. Já se apresentou na Alemanha, no Canadá e no Paraguai, além de festivais e importantes espaços culturais no Brasil. Integra o Grupo Tríade Instrumental (GTI), lidera o Bracher Quarteto e participa de projetos como Música Figurata, Orquestra Minas Barroca e Fantasma Analógico.",
+        "Antes do show, às 18h30, o quarteto abre a passagem de som ao público, com entrada gratuita, dentro da programação da Escola do Jazz."
+      ],
+      "formation": [
+        {
+          "name": "Gustavo Bracher",
+          "role": "guitarra"
+        },
+        {
+          "name": "Hugo Bizzotto",
+          "role": "piano e teclado"
+        },
+        {
+          "name": "Naldão Costa",
+          "role": "baixo"
+        },
+        {
+          "name": "Bruno Aguiar",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://clubedejazzdocafe.com/agenda/",
+      "escola": false
     }
   ],
   "avisos": [
