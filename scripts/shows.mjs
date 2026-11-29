@@ -4,7 +4,7 @@ import { dateInSaoPaulo } from './schedule-clock.mjs';
 const zone = 'America/Sao_Paulo';
 const localOffset = new Intl.DateTimeFormat('en', { timeZone: zone, timeZoneName: 'longOffset' });
 const weekday = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', weekday: 'long' });
-const categories = new Set(['jazz', 'instrumental', 'minas', 'vocal', 'bigband', 'escola']);
+const categories = new Set(['jazz', 'instrumental', 'minas', 'vocal', 'bigband', 'escola', 'evento']);
 const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const isEnd = (row) => /^encerramento$/i.test(row.label.trim());
 const nonempty = (value) => typeof value === 'string' && value.trim().length > 0;

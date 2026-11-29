@@ -395,7 +395,7 @@ function renderShow(s, schedule) {
     ticket_note_hidden: view.passado ? ' hidden' : '',
     date_short: ddmm(s), full_date: esc(s.weekday + ', ' + Number(view.dia) + ' de ' + MESES[view.mes - 1] + ' de ' + s.date.slice(0, 4)),
     event_date: s.date,
-    tickets_note: isSympla(s) ? 'Compra segura pelo Sympla' : 'Venda feita pelo parceiro do evento',
+    tickets_note: s.tickets_note || (isSympla(s) ? 'Compra segura pelo Sympla' : 'Venda feita pelo parceiro do evento'),
     ics_url: showUrl(s) + 'evento.ics', url: SITE_URL + showUrl(s),
   });
   const subText = view.sub.join(' · ');
@@ -474,8 +474,9 @@ const STATIC = [
 function renderPage(p, schedule) {
   let body = read(`pages/${p.src}.html`);
   if (p.src === 'artistas') {
-    body = body.replace('<!--@artistas-->', schedule.upcoming.length
-      ? `<ul class="artistas" role="list">${schedule.upcoming.map((s) => C.artista(showView(s, schedule))).join('\n')}</ul>`
+    const artistas = schedule.upcoming.filter((s) => !s.categories.includes('evento'));
+    body = body.replace('<!--@artistas-->', artistas.length
+      ? `<ul class="artistas" role="list">${artistas.map((s) => C.artista(showView(s, schedule))).join('\n')}</ul>`
       : '<p class="vazio">Em breve, novas datas na agenda.</p>');
   }
   if (p.src === 'escola-do-jazz') {
