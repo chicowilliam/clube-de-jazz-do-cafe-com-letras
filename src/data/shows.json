@@ -1867,6 +1867,50 @@
       "formation": [],
       "source_url": "https://clubedejazzdocafe.com/eventos/",
       "escola": false
+    },
+    {
+      "id": 270119,
+      "slug": "2027-01-19-ensaio-aberto-bracher-quarteto",
+      "date": "2027-01-19",
+      "weekday": "Terça",
+      "title": "Ensaio aberto com o Bracher Quarteto",
+      "subtitle": "Escola do Jazz · entrada gratuita",
+      "tags": [
+        "Educativo",
+        "Ensaio aberto"
+      ],
+      "categories": [
+        "escola"
+      ],
+      "times": [
+        {
+          "label": "Ensaio aberto",
+          "value": "18:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-19-ensaio-bracher.jpg",
+      "description": [
+        "Nesta terça, 19/01, às 18h30, o Clube de Jazz abre a passagem de som do Bracher Quarteto ao público. É o ensaio aberto que antecede o show do grupo, às 20h, dentro da programação da Escola do Jazz.",
+        "Entrada gratuita. O público acompanha de perto como uma banda prepara o show: ajuste de som, conversa entre os músicos, repertório e arranjos.",
+        "Bracher Quarteto",
+        "O quarteto é liderado pelo violonista e guitarrista Gustavo Bracher, doutor em Performance Musical pela UFMG, com tese sobre improvisação idiomática no violão e na guitarra elétrica. Professor com passagem pela UFOP, pelo Cefart e pelo IFMG, Bracher tem apresentações na Alemanha, no Canadá e no Paraguai e é autor do livro O Idiomatismo Composicional de Juarez Moreira.",
+        "Escola do Jazz",
+        "A Escola do Jazz é o programa educativo do Clube de Jazz do Café com Letras. Ele reúne apresentações de escolas de música, ensaios abertos, masterclasses e encontros com músicos, e abre o palco do Clube para quem está aprendendo e para quem ensina. É a ponte do Clube com a educação, por meio da música.",
+        "Ensaios abertos são uma porta de entrada para músicos, técnicos de som, diretores de palco, produtores culturais e para quem quer entender a música por dentro."
+      ],
+      "formation": [],
+      "source_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
+      "escola": true
     }
   ],
   "avisos": [
