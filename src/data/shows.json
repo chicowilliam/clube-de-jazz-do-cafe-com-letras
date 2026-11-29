@@ -1827,15 +1827,49 @@
       "formation": [],
       "source_url": "https://bileto.sympla.com.br/event/130016",
       "escola": false
+    },
+    {
+      "id": 1413,
+      "slug": "2026-12-15-evento-fechado",
+      "date": "2026-12-15",
+      "weekday": "Terça",
+      "title": "Evento Fechado",
+      "subtitle": "com o show Tributo Elton John, por Mark Lambert",
+      "tags": [
+        "Evento corporativo"
+      ],
+      "categories": [
+        "evento"
+      ],
+      "times": [
+        {
+          "label": "Evento fechado",
+          "value": "20:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Evento fechado",
+          "value": "sem venda de ingressos"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/eventos/",
+      "tickets_label": "Faça o seu evento no Clube",
+      "tickets_note": "Nesta noite o Clube não abre ao público",
+      "youtube": "",
+      "image": "/assets/img/shows/1413.jpg",
+      "description": [
+        "Nesta terça, 15/12, o Clube de Jazz do Café com Letras recebe um evento fechado, com o show Tributo Elton John, por Mark Lambert. Nesta noite a casa não abre ao público.",
+        "Faça o seu evento no Clube",
+        "O Clube de Jazz recebe eventos corporativos e comemorações com música ao vivo, cardápio do chef e a nossa curadoria musical: a gente ajuda a escolher o show certo para o seu evento.",
+        "Fale com a gente pelo WhatsApp (31) 98424-4285 ou pelo e-mail bruno@cidadescriativas.org.br."
+      ],
+      "formation": [],
+      "source_url": "https://clubedejazzdocafe.com/eventos/",
+      "escola": false
     }
   ],
   "avisos": [
-    {
-      "date": "2026-12-15",
-      "title": "Evento fechado",
-      "subtitle": "Nesta noite o Clube recebe um evento particular e não abre ao público",
-      "label": "Fechado ao público"
-    },
     {
       "date": "2026-12-24",
       "until": "2027-01-11",
