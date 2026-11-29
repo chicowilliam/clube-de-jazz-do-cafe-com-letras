@@ -389,7 +389,7 @@ button { font: inherit; color: inherit; }
 .gig__info dl { display: flex; gap: var(--s4); margin: 0; }
 .gig__info dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .gig__info dd { margin: 0; }
-.gig__hora { font-weight: 600; }
+.gig__hora { font-size: 1.3em; font-weight: 600; }
 .gig__cta { position: relative; z-index: 2; margin-left: auto; }
 .gig--passado .gig__data, .gig--passado .gig__nome { color: var(--creme-2); }
 .gig--passado .gig__foto img { filter: grayscale(1); opacity: .6; }
