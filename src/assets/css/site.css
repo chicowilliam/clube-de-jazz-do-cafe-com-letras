@@ -705,7 +705,6 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .gig__info dl { min-width: 0; }
 .gig__info dd { overflow-wrap: anywhere; }
 .chip, .btn--pequeno { min-height: 44px; }
-.lista__aviso > div { grid-column: 1 / -1; }
 .show__lateral { display: grid; gap: var(--s4); }
 .show__grade > * { min-width: 0; }
 .show__corpo { padding-top: 0; padding-bottom: var(--s8); }
@@ -771,7 +770,8 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .escola-home .t-1, .amigos-abertura .t-1 { font-size: clamp(44px, 8vw, 100px); }
 .escola-home .t-1 { line-height: .94; text-wrap: wrap; }
 .escola-home .t-4 { margin-bottom: var(--s4); }
-.escola-home .lista__aviso .meta { text-wrap: pretty; }
+.escola-home .lista--datas > li { grid-template-columns: minmax(72px, max-content) minmax(0, 1fr); }
+.escola-home .lista--datas .num { white-space: nowrap; }
 .amigos-home__grupos { display: grid; gap: var(--s5); }
 .amigos-home__grupos h3 { margin-bottom: var(--s3); }
 .amigos-home__grupos li { padding-block: var(--s2); }

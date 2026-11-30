@@ -340,7 +340,14 @@ function renderHome(schedule) {
         { limiteData: nextShows.length === 13 ? nextShows.at(-1).date : undefined }))
       : '<p class="vazio">Nenhum show programado no momento.</p>');
   const esc3 = upcoming.filter((s) => s.escola).slice(0, 3);
-  body = body.replace('<!--@home-escola-->', esc3.map((s) => fill(T.homeEscola, { ddmm: ddmm(s), name: esc(escolaName(s)), when: esc(escolaWhen(s)) })).join('\n'));
+  const year = today.slice(0, 4);
+  body = body.replace('<!--@home-escola-->', esc3.map((s) => {
+    const eventYear = s.date.slice(0, 4);
+    return fill(T.homeEscola, {
+      ddmm: ddmm(s) + (eventYear === year ? '' : '/' + eventYear),
+      name: esc(escolaName(s)), when: esc(escolaWhen(s)),
+    });
+  }).join('\n'));
   return layout({
     body, home: true,
     headHtml: head({
@@ -509,6 +516,7 @@ function buildSchedule() {
   }
   for (const show of SHOWS) {
     if (show.date < firstDay) continue;
+    if (show.escola) dates.add(show.date.slice(0, 4) + '-01-01');
     dates.add(show.date);
     dates.add(addDays(show.date, 1));
     const end = Date.parse(show.endsAt);

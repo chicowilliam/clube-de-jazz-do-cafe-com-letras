@@ -28,7 +28,7 @@ test('o mesmo deploy atualiza a programação no horário de Belo Horizonte', as
     show(5, 'terca-noite', '2026-12-01', 'Terça', at('20:00')),
     ...Array.from({ length: 10 }, (_, i) => {
       const date = new Date(Date.UTC(2026, 11, 15 + i * 7)).toISOString().slice(0, 10);
-      return show(6 + i, 'futuro-' + i, date, 'Terça', at('20:00'));
+      return { ...show(6 + i, 'futuro-' + i, date, 'Terça', at('20:00')), escola: i === 5 };
     }),
   ] }));
   execFileSync(process.execPath, ['scripts/build.mjs'], {
@@ -79,6 +79,9 @@ test('o mesmo deploy atualiza a programação no horário de Belo Horizonte', as
   assert.equal((nextShows(sunday).match(/class="gig__nome"/g) ?? []).length, 11);
   assert.match(nextShows(await home('2026-11-30T03:00:00Z')), /terca-noite/);
   assert.match(await home('2027-02-17T03:00:00Z'), /Em breve, novas datas na agenda/);
+
+  assert.match(await home('2027-01-01T02:59:59Z'), /<span class="num">19\/01\/2027<\/span>/);
+  assert.match(await home('2027-01-01T03:00:00Z'), /<span class="num">19\/01<\/span>/);
 
   const agenda = await get('/agenda/', '2026-11-27T03:00:00Z');
   assert.equal(agenda.headers.get('cache-control'), 'no-store');
