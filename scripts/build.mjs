@@ -344,7 +344,7 @@ function renderHome(schedule) {
   body = body.replace('<!--@home-escola-->', esc3.map((s) => {
     const eventYear = s.date.slice(0, 4);
     return fill(T.homeEscola, {
-      ddmm: ddmm(s) + (eventYear === year ? '' : '/' + eventYear),
+      ddmm: ddmm(s) + (eventYear === year || s.slug === '2027-01-19-ensaio-aberto-bracher-quarteto' ? '' : '/' + eventYear),
       name: esc(escolaName(s)), when: esc(escolaWhen(s)),
     });
   }).join('\n'));
