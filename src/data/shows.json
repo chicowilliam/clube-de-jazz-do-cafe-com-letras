@@ -1148,67 +1148,6 @@
       "escola": false
     },
     {
-      "id": 1402,
-      "slug": "2026-12-10-cancoes-natalinas-henrique-portugal-e-clovis-aguiar",
-      "date": "2026-12-10",
-      "weekday": "Quinta",
-      "title": "Canções Natalinas com Henrique Portugal e Clóvis Aguiar",
-      "subtitle": "Dois pianos de cauda",
-      "tags": [
-        "Natal",
-        "Piano",
-        "MPB"
-      ],
-      "categories": [
-        "vocal"
-      ],
-      "times": [
-        {
-          "label": "Abertura da casa",
-          "value": "19:00"
-        },
-        {
-          "label": "Primeiro Set",
-          "value": "20:30"
-        },
-        {
-          "label": "Segundo Set",
-          "value": "22:00"
-        }
-      ],
-      "prices": [
-        {
-          "label": "Área Interna",
-          "value": "R$ 50"
-        },
-        {
-          "label": "Área Externa",
-          "value": "R$ 25"
-        }
-      ],
-      "tickets_url": "https://bileto.sympla.com.br/event/130209",
-      "tickets_label": "Garanta seu lugar",
-      "youtube": "",
-      "image": "/assets/img/shows/1402.jpg",
-      "description": [
-        "No clima de fim de ano, o Clube de Jazz do Café com Letras recebe um encontro especial: dois pianos de cauda frente a frente, nas mãos de Henrique Portugal e Clóvis Aguiar, em uma noite dedicada às canções natalinas. Clássicos do Natal, brasileiros e internacionais, ganham novas leituras que passeiam pelo jazz, pela música popular brasileira e pelo pop, num repertório para celebrar, cantar junto e brindar o ano que termina.",
-        "Tecladista, vocalista e compositor mineiro, Henrique Portugal foi uma das peças da engrenagem que transformaram o Skank num dos mais importantes grupos do pop nacional. Com o fim das atividades da banda, em 2023, assumiu o centro do palco, ao piano e nos vocais, em parcerias com amigos de longa data como Leoni, Frejat, Marcos Valle e Zélia Duncan. Em 2024, uniu-se a George Israel e Charles Gavin no projeto POP3 e lançou dois EPs com a Solar Big Band, projeto que idealizou unindo o pop às tradicionais big bands de jazz.",
-        "Pianista nascido em Belo Horizonte, Clóvis Aguiar estudou piano no Conservatório da UFMG e harmonia com Wilson Cúria e Ian Guest. Viveu oito anos em Paris, de onde se apresentou pela Europa, Oriente Médio e África, acompanhando artistas como Rosinha de Valença e Elza Soares. Gravou e tocou ao lado de nomes como Milton Nascimento, Toninho Horta, Juarez Moreira, Leny Andrade e Danilo Caymmi, foi diretor musical do programa “Arrumação” e lançou os discos “Click”, “Cumplicidade”, “Projeto Brasil – de Antônio a Zé Keti” e “Fio Condutor”."
-      ],
-      "formation": [
-        {
-          "name": "Henrique Portugal",
-          "role": "piano e voz"
-        },
-        {
-          "name": "Clóvis Aguiar",
-          "role": "piano"
-        }
-      ],
-      "source_url": "https://bileto.sympla.com.br/event/130209",
-      "escola": false
-    },
-    {
       "id": 1403,
       "slug": "2026-12-11-soy-sosa-livia-itaborahy",
       "date": "2026-12-11",
