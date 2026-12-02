@@ -11,7 +11,8 @@ const DIST = join(fileURLToPath(new URL('..', import.meta.url)), 'dist');
 const PORT = Number(process.env.PORT || 8788);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.otf': 'font/otf',
-  '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.ics': 'text/calendar; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+  '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.ics': 'text/calendar; charset=utf-8', '.webmanifest': 'application/manifest+json',
+  '.pdf': 'application/pdf' };
 
 async function resolve(p) {
   let f = join(DIST, normalize(decodeURIComponent(p)).replace(/^(\.\.[/\\])+/, ''));

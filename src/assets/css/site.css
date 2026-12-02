@@ -560,6 +560,11 @@ button { font: inherit; color: inherit; }
 .faq summary:hover { color: var(--mostarda); }
 .faq details > div { padding: 0 0 var(--s5); max-width: 36em; color: var(--creme-2); }
 
+.secao.relatorios { padding-block: var(--s6); }
+.relatorios .duas { align-items: start; gap: var(--s5); }
+.relatorios__acoes { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.relatorios__acoes .btn { border-radius: 12px; }
+
 /* Cardápio */
 .cardapio .cabeca { margin-bottom: var(--s5); }
 .cardapio .cabeca .lead { color: var(--creme); line-height: 1.5; text-wrap: pretty; }
