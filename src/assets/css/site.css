@@ -774,7 +774,9 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .escola-home .lista--datas .num { white-space: nowrap; }
 .amigos-home__grupos { display: grid; gap: var(--s5); }
 .amigos-home__grupos h3 { margin-bottom: var(--s3); }
-.amigos-home__grupos li { padding-block: var(--s2); }
+.amigos-home__grupos li { padding-block: 0; }
+.amigos-home__grupos li > a { display: grid; gap: var(--s1); padding-block: var(--s2); text-decoration: none; }
+.amigos-home__grupos li > a:is(:hover, :focus-visible) .amigos-home__nome { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .eventos-home__cta { border-radius: 12px; }
 
 @media (min-width: 600px) {
