@@ -391,11 +391,17 @@ function renderAgenda(schedule) {
 }
 
 // --- Páginas de show
+function renderDescription(paragraphs) {
+  return paragraphs.map((p, i) => fill(i === 0 ? showParts['lead-p'] : showParts['desc-p'], { text: esc(p) })).join('\n');
+}
+
 function renderShow(s, schedule) {
   const [main] = splitTitle(s.title);
   const view = showView(s, schedule, { destaque: true });
-  let body = T.show;
+  let body = T.show.replace(/<!--@(?:event-date|ticket)-(?:start|end)-->/g, '').replace('<!--@next-show-->', '');
   body = fill(body, {
+    breadcrumb_label: 'Localização na agenda', breadcrumb_url: '/agenda/', breadcrumb_text: 'Agenda',
+    about_title: 'Sobre o show',
     image: s.image, title_attr: esc(s.title), title_main: esc(main),
     eyebrow: esc(s.weekday.toLowerCase() + ", " + (view.passado ? s.date.slice(0, 4) : view.inicio)),
     status: C.statusTag(view), ticket_button: C.botaoIngressos(view, { bloco: true }),
@@ -407,7 +413,7 @@ function renderShow(s, schedule) {
   });
   const subText = view.sub.join(' · ');
   body = body.replace('<!--@title-sub-->', subText ? fill(showParts['sub-p'], { text: esc(subText) }) : '');
-  body = body.replace('<!--@description-->', s.description.map((p, i) => fill(i === 0 ? showParts['lead-p'] : showParts['desc-p'], { text: esc(p) })).join('\n'));
+  body = body.replace('<!--@description-->', renderDescription(s.description));
   if (s.formation.length) {
     const items = s.formation.map((f) => (f.role
       ? fill(showParts['formation-item'], { name: esc(f.name), role: esc(f.role) })
@@ -465,6 +471,32 @@ function ics(s) {
     `DESCRIPTION:${icsEsc(`Ingressos: ${s.tickets_url}`)}`,
     'END:VEVENT', 'END:VCALENDAR', '',
   ].map(foldCalendarLine).join('\r\n');
+}
+
+// --- Perfis permanentes das bandas residentes
+const RESIDENT_BANDS = readJSON('data/resident-bands.json').map(({ titlePattern, ...band }) => ({
+  ...band, matches: new RegExp(titlePattern, 'i'),
+}));
+
+function renderResidentBand(band, schedule) {
+  const next = schedule.upcoming.find((show) => band.matches.test(show.title));
+  const body = fill(T.show
+    .replace(/<!--@event-date-start-->[\s\S]*?<!--@event-date-end-->/, '')
+    .replace(/<!--@ticket-start-->[\s\S]*?<!--@ticket-end-->/, '')
+    .replace(/<!--@more-start-->[\s\S]*?<!--@more-end-->/, ''), {
+    breadcrumb_label: 'Localização no site', breadcrumb_url: '/o-clube/#bandas-residentes', breadcrumb_text: 'Bandas residentes',
+    image: band.image, title_attr: esc(band.name), title_main: esc(band.name), about_title: 'Sobre a banda',
+  })
+    .replace('<!--@description-->', renderDescription(band.description))
+    .replace(/<!--@(?:title-sub|formation|video|bomsaber)-->/g, '')
+    .replace('<!--@next-show-->', next ? `<section class="show__secao" aria-labelledby="proximo-show">
+      <h2 class="t-3" id="proximo-show">Próximo show</h2>
+      <p><a class="link-forte" href="${showUrl(next)}">${esc(next.title)}</a></p>
+    </section>` : '');
+  return layout({
+    body, nav: 'artistas', dock: null,
+    headHtml: head({ title: `${band.name} · Clube de Jazz do Café com Letras`, description: band.summary, path: band.path, image: SITE_URL + band.image, imageAlt: band.name }),
+  });
 }
 
 // --- Páginas estáticas
@@ -535,6 +567,7 @@ function buildSchedule() {
     ['/', renderHome],
     ['/agenda/', renderAgenda],
     ...schedulePages.map((page) => [page.path, (schedule) => renderPage(page, schedule)]),
+    ...RESIDENT_BANDS.map((band) => [band.path, (schedule) => renderResidentBand(band, schedule)]),
     ...SHOWS.map((show) => [showUrl(show), (schedule) => renderShow(show, schedule)]),
   ];
   const manifest = {};
@@ -561,7 +594,7 @@ function buildSchedule() {
 
 // --- sitemap e robots
 function buildSeoFiles() {
-  const paths = ['/', '/agenda/', ...STATIC.map((p) => p.path), ...SHOWS.map(showUrl)];
+  const paths = ['/', '/agenda/', ...STATIC.map((p) => p.path), ...RESIDENT_BANDS.map((band) => band.path), ...SHOWS.map(showUrl)];
   const urlNodes = paths.map((path) => `  <url><loc>${esc(SITE_URL + path)}</loc></url>`);
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join('\n')}\n</urlset>\n`;

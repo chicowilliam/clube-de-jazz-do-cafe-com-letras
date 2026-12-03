@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/artistas/big-band-do-clube/",
+    "name": "Big Band do Clube",
+    "titlePattern": "\\bbig band do clube\\b",
+    "summary": "Big band residente do Clube de Jazz, dirigida por Néstor Lombida.",
+    "image": "/assets/img/shows/1407.jpg",
+    "description": [
+      "Uma das marcas dos grandes clubes de jazz espalhados pelo mundo é o fato de possuírem uma chamada ‘banda da casa’, ou seja, um grupo de músicos ‘residentes’ que possui uma agenda de encontros fixos com o público. Trata-se de uma espécie de tradição no gênero, e se o espaço puder abrigar uma big band, melhor ainda. Inspirado por esta ideia, Bruno Golgher, dono do Clube de Jazz do Café com Letras, resolveu montar a Big Band do Clube, que reúne alguns dos melhores músicos da cidade em uma residência artística mensal no Clube.",
+      "A banda toca clássicos do Latin Jazz e música instrumental brasileira."
+    ]
+  },
+  {
+    "path": "/artistas/o-clube/",
+    "name": "O Clube",
+    "titlePattern": "^o clube(?:\\s*[-–—:]|$)",
+    "summary": "Projeto musical dedicado à obra do Clube da Esquina, com Rodrigo Borges, Felipe Fantoni e Pingo Ballona.",
+    "image": "/assets/img/shows/1320.jpg",
+    "description": [
+      "O CLUBE no CLUBE DE JAZZ é um projeto musical dedicado à execução fiel da obra do Clube da Esquina, apresentada ao vivo com rigor estético e respeito às gravações originais que marcaram a história da música brasileira.",
+      "Partindo do entendimento de que essas canções possuem arranjos, atmosferas e linguagens muito específicas, o grupo base de O Clube se dedica à reprodução cuidadosa do repertório, preservando formas, andamentos, harmonias, timbres e dinâmicas que constituem a identidade sonora do Clube da Esquina. Trata-se de um trabalho de escuta profunda e compromisso musical, no qual cada detalhe é parte essencial da obra.",
+      "A cada apresentação , um solista convidado se integra ao grupo formado por Rodrigo Borges , Felipe Fantoni e Pingo Ballona ocupando espaços previamente definidos dentro dos arranjos. Esses momentos de destaque individual do solista convidado ,funcionam como comentários musicais, ampliando a escuta sem romper a fidelidade ao repertório. O encontro entre o grupo base e o convidado confere singularidade a cada apresentação, mantendo o equilíbrio entre preservação e presença.",
+      "Realizado no Clube de Jazz do Café com Letras, em Belo Horizonte — cidade onde essa música nasceu —, O Clube reafirma a importância do repertório do Clube da Esquina como patrimônio vivo, celebrado com respeito, precisão e sensibilidade, em diálogo direto com o público contemporâneo."
+    ]
+  },
+  {
+    "path": "/artistas/happy-feet-jazz-band/",
+    "name": "Happy Feet Jazz Band",
+    "titlePattern": "\\bhappy feet jazz band\\b",
+    "summary": "Banda mineira de swing e jazz tradicional, formada em 2008.",
+    "image": "/assets/img/shows/1341.jpg",
+    "description": [
+      "Durante as décadas de 30, 40 e 50, o mundo dançava e curtia o jazz e a música popular americana. Era o que se ouvia nos bailes, nas rádios, nos filmes, nas vitrolas e nos bares. Nomes como Louis Armstrong, Frank Sinatra, Nat King Cole, Bing Crosby, Ella Fitzgerald, Billie Holiday, Duke Ellington e Louis Prima eram as grandes estrelas.",
+      "Este é o estilo da banda mineira Happy Feet Jazz Band. Formada em 2008, a banda tem levado a energia e o clima da época a várias cidades brasileiras desde então. Com um repertório amplo, o grupo toca tanto músicas suaves para se ouvir e emocionar, quanto músicas alegres e vibrantes para se dançar. Sua versatilidade a torna uma banda ideal para vários tipos de eventos, seja um jantar, uma festa de casamento ou apresentações em teatros e praças públicas, como aconteceu no festival “I Love Jazz”, quando tocou para milhares de pessoas com grande sucesso."
+    ]
+  }
+]

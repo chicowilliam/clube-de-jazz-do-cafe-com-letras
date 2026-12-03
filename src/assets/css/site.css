@@ -699,7 +699,11 @@ html:has(.cardapio__nav[data-ativa]) {
   .topo__chancela { display: flex !important; }
   .abertura__chancela-movel { display: none; }
 }
-.lista > li > strong { font-weight: 600; font-size: 19px; }
+.lista > li > strong, .lista--residentes .lista__titulo { font-weight: 600; font-size: 19px; }
+.lista.lista--residentes > li { padding: 0; }
+.lista--residentes a { display: grid; gap: var(--s1); padding: var(--s4) 0; }
+.lista--residentes a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.lista--residentes a:focus-visible .lista__titulo { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 899px) { .hide-mobile { display: none; } }
 
 /* Conteúdo e controles do site oficial */
