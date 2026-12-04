@@ -1914,8 +1914,8 @@
       "title": "Vinícius Mendes Quarteto: Debussy, Ravel e Satie",
       "subtitle": "Entrada gratuita",
       "tags": [
-        "Música Instrumental",
-        "Jazz"
+        "Jazz",
+        "Música Instrumental"
       ],
       "categories": [
         "instrumental"
@@ -1940,11 +1940,30 @@
       "description": [
         "Nesta segunda-feira, 21 de dezembro, o Clube de Jazz abre a série Outra Música, com dois shows de entrada gratuita, sujeita à lotação da casa: o Trio Pacífico às 20h e, em seguida, o Vinícius Mendes Quarteto, às 21h30. A casa abre às 19h.",
         "Vinícius Mendes Quarteto",
-        "No segundo show da noite, o saxofonista Vinícius Mendes e seu quarteto tocam a música de Claude Debussy, Maurice Ravel e Erik Satie em formato de música instrumental.",
+        "Um dos músicos mais excêntricos da história da música ocidental, Erik Satie, famoso pela bela Gymnopédies, foi fundamental para a música erudita de sua época. Como outros compositores de seu tempo, entre eles Claude Debussy e Maurice Ravel, estava atento às novas sonoridades que vinham surgindo, e também ao que precisava ser abandonado.",
+        "Anarquista, dadaísta e vários outros “istas”, Satie é, antes de tudo, um dos maiores compositores da história. Contemporâneo de Debussy e Ravel, contribuiu esteticamente para um gênero musical que surgiria algum tempo depois: o jazz. Sua contribuição é mais abstrata, já que o jazz é uma manifestação cultural afro-diaspórica nas Américas, mas é improvável que nomes como Thelonious Monk, Dizzy Gillespie e vários outros jazzistas não tenham sido influenciados por eles.",
+        "Neste show, Vinícius Mendes se debruça sobre a obra de Debussy, Ravel e Satie para criar arranjos jazzísticos de suas principais peças, preservando a inventividade de cada compositor. No palco, a flauta e os arranjos de Vinícius se juntam à harpa de Arícia Ferigato, ao baixo acústico de Pablo Souza e à bateria de Victor Mendes.",
         "Outra Música",
         "Outra Música é a nova série do Clube de Jazz que atravessa a fronteira entre a música erudita e a música instrumental: obras do repertório clássico em formatos da música instrumental e popular, e a música brasileira em formações de câmara, fora da sala de concerto. É realizada pelo Instituto Cidades Criativas."
       ],
-      "formation": [],
+      "formation": [
+        {
+          "name": "Vinícius Mendes",
+          "role": "flauta e arranjos"
+        },
+        {
+          "name": "Arícia Ferigato",
+          "role": "harpa"
+        },
+        {
+          "name": "Pablo Souza",
+          "role": "baixo acústico"
+        },
+        {
+          "name": "Victor Mendes",
+          "role": "bateria"
+        }
+      ],
       "source_url": "https://clubedejazzdocafe.com/shows/2026-12-21-outra-musica-vinicius-mendes-quarteto/",
       "noite": "2026-12-21-outra-musica",
       "escola": false
