@@ -1019,6 +1019,133 @@
       "escola": false
     },
     {
+      "id": 2612071,
+      "slug": "2026-12-07-nova-onda-rodrigo-zolet",
+      "date": "2026-12-07",
+      "weekday": "Segunda",
+      "title": "Rodrigo Zolet: Nova Onda",
+      "subtitle": "Entrada gratuita",
+      "tags": [
+        "Instrumental brasileira"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro show - Rodrigo Zolet",
+          "value": "20:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita, sujeita à lotação da casa"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/visite/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar. Sujeito à lotação da casa",
+      "youtube": "",
+      "image": "/assets/img/shows/2026-12-07-rodrigo-zolet.jpg",
+      "description": [
+        "Nesta segunda-feira, 7 de dezembro, o Clube de Jazz abre a noite para a Nova Onda, com dois shows de entrada gratuita, sujeita à lotação da casa: Rodrigo Zolet às 20h e, em seguida, o Thiago Caldas Quarteto, às 21h30.",
+        "Rodrigo Zolet",
+        "Pianista, acordeonista, arranjador, compositor, professor e pesquisador em performance musical, Rodrigo Zolet Pereira nasceu em Brasília e começou a estudar música ainda criança, na Escola de Música de Brasília, onde também fez o curso técnico de Arranjo. É licenciado em Música e mestre em Composição pela Universidade de Brasília (UnB). Vive em Belo Horizonte, onde faz doutorado em Performance Musical na UFMG.",
+        "Já tocou ao lado de Ney Matogrosso, Manassés de Souza, Letícia Fialho, Davi Fonseca, Marcos Frederico, Fernanda Cabral, Vítor Adonai e Pedro Vasconcellos, entre outros. Em 2026, participou dos concertos “Gonzagão para Trio Pé de Serra e Orquestra de Cordas”, da Orquestra Ouro Preto, com apresentações na praia de Copacabana, no Teatro do Ibirapuera, em Santa Bárbara (MG) e em Belo Vale (MG).",
+        "Seu disco instrumental, “Noite Alta”, disponível nas plataformas digitais, passeia por baião, maracatu, choro e samba, com arranjos de influência jazzística e da música instrumental brasileira. Em Belo Horizonte, integra o Choro de Segunda (às segundas, na Cantina Azul, na Savassi), o Choro no Poleiro (às quartas, no INCC) e o grupo Bolerinho do Veronez, além de tocar com artistas da cena instrumental da cidade, como Sérgio Danilo, Túlio Araújo, Pablo Malta e Marcela Nunes.",
+        "No Clube, Rodrigo se apresenta em quarteto, ao lado de Marcela Nunes (flauta), Davi Deor (contrabaixo) e Isaac Couto (bateria).",
+        "Nova Onda",
+        "A Nova Onda é o programa do Clube de Jazz que dá palco e acompanhamento à nova geração da música instrumental. É apoiada pelos Amigos do Clube e realizada pelo Instituto Cidades Criativas."
+      ],
+      "formation": [
+        {
+          "name": "Rodrigo Zolet",
+          "role": "piano"
+        },
+        {
+          "name": "Marcela Nunes",
+          "role": "flauta"
+        },
+        {
+          "name": "Davi Deor",
+          "role": "contrabaixo"
+        },
+        {
+          "name": "Isaac Couto",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://clubedejazzdocafe.com/shows/2026-12-07-nova-onda-rodrigo-zolet/",
+      "escola": false
+    },
+    {
+      "id": 2612072,
+      "slug": "2026-12-07-nova-onda-thiago-caldas-quarteto",
+      "date": "2026-12-07",
+      "weekday": "Segunda",
+      "title": "Thiago Caldas Quarteto: Nova Onda",
+      "subtitle": "Entrada gratuita",
+      "tags": [
+        "Samba-jazz",
+        "Música mineira"
+      ],
+      "categories": [
+        "jazz",
+        "instrumental",
+        "minas"
+      ],
+      "times": [
+        {
+          "label": "Segundo show - Thiago Caldas Quarteto",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita, sujeita à lotação da casa"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/visite/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar. Sujeito à lotação da casa",
+      "youtube": "",
+      "image": "/assets/img/shows/2026-12-07-thiago-caldas-quarteto.jpg",
+      "description": [
+        "Nesta segunda-feira, 7 de dezembro, o Clube de Jazz abre a noite para a Nova Onda, com dois shows de entrada gratuita, sujeita à lotação da casa. Rodrigo Zolet abre a noite às 20h, e o Thiago Caldas Quarteto sobe ao palco às 21h30. A casa abre às 19h.",
+        "Thiago Caldas Quarteto",
+        "Thiago Caldas é guitarrista mineiro e estuda Música Popular na UFMG. Foi um dos selecionados do Prêmio Jovem Instrumentista 2023.",
+        "Ao lado de Christiano Caldas (piano), Pedro Carceroni (contrabaixo) e Cyrano Almeida (bateria), apresenta um repertório que passeia por composições autorais, samba-jazz e música mineira.",
+        "Nova Onda",
+        "A Nova Onda é o programa do Clube de Jazz que dá palco e acompanhamento à nova geração da música instrumental. É apoiada pelos Amigos do Clube e realizada pelo Instituto Cidades Criativas."
+      ],
+      "formation": [
+        {
+          "name": "Thiago Caldas",
+          "role": "guitarra"
+        },
+        {
+          "name": "Christiano Caldas",
+          "role": "piano"
+        },
+        {
+          "name": "Pedro Carceroni",
+          "role": "contrabaixo"
+        },
+        {
+          "name": "Cyrano Almeida",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://clubedejazzdocafe.com/shows/2026-12-07-nova-onda-thiago-caldas-quarteto/",
+      "escola": false
+    },
+    {
       "id": 1341,
       "slug": "2026-12-08-happy-feet-jazz-band",
       "date": "2026-12-08",
