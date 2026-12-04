@@ -5,27 +5,30 @@
    4. Envio dos formulários para /api/forms (Cloudflare Pages Function)
    5. Botão "Compartilhar" das páginas de show
    6. Menu em tela cheia no celular
-   7. Cabeçalho responsivo ao scroll no desktop */
+   7. Cabeçalho responsivo ao scroll */
 (function () {
   'use strict';
 
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function topoDesktop() {
+  function topoInteligente() {
     var topo = document.querySelector('.topo');
     if (!topo) return;
     var hero = topo.classList.contains('topo--sobre') && document.querySelector('.abertura');
     var desktop = window.matchMedia('(min-width: 900px)');
+    var hover = window.matchMedia('(hover: hover)');
     var tolerancia = 8;
     var referencia, anterior, quadro, repouso;
     var observador = hero && 'IntersectionObserver' in window ? new IntersectionObserver(rolar) : null;
 
     function posicao() { return Math.max(0, window.scrollY); }
     function dentroDoHero() { return hero && hero.getBoundingClientRect().bottom > 0; }
+    function menuAberto() { return document.documentElement.hasAttribute('data-menu-aberto'); }
     function interagindo() {
-      return topo.matches(':hover, :focus-within') ||
+      if (desktop.matches) return topo.matches(':hover, :focus-within') ||
         topo.querySelector('details[open], .nav [aria-expanded="true"]');
+      return topo.querySelector(':focus-visible') || (hover.matches && topo.matches(':hover'));
     }
     function mostrar() {
       clearTimeout(repouso);
@@ -34,6 +37,7 @@
     }
     function atualizar() {
       quadro = undefined;
+      if (menuAberto()) return;
       var atual = posicao();
       var descendo = atual > anterior;
       anterior = atual;
@@ -74,27 +78,23 @@
       }
     }
     function rolar() {
-      if (desktop.matches && quadro === undefined) quadro = requestAnimationFrame(atualizar);
+      if (!menuAberto() && quadro === undefined) quadro = requestAnimationFrame(atualizar);
     }
     function configurar() {
-      window.removeEventListener('scroll', rolar);
-      topo.removeEventListener('pointerenter', mostrar);
-      topo.removeEventListener('focusin', mostrar);
       cancelAnimationFrame(quadro);
       quadro = undefined;
       clearTimeout(repouso);
-      if (observador) observador.disconnect();
-      if (!desktop.matches) {
-        delete topo.dataset.topo;
-        return;
-      }
+      if (menuAberto()) { mostrar(); return; }
       referencia = anterior = posicao();
       topo.dataset.topo = dentroDoHero() ? 'hero' : 'visivel';
-      if (observador) observador.observe(hero);
-      window.addEventListener('scroll', rolar, { passive: true });
-      topo.addEventListener('pointerenter', mostrar, { passive: true });
-      topo.addEventListener('focusin', mostrar);
     }
+    if (observador) observador.observe(hero);
+    window.addEventListener('scroll', rolar, { passive: true });
+    topo.addEventListener('pointerenter', function (e) {
+      if (desktop.matches || e.pointerType === 'mouse') mostrar();
+    }, { passive: true });
+    topo.addEventListener('focusin', mostrar);
+    document.addEventListener('menu:alterado', configurar);
     desktop.addEventListener('change', configurar);
     window.addEventListener('pageshow', function (e) { if (e.persisted) configurar(); });
     configurar();
@@ -105,29 +105,38 @@
     var folha = document.querySelector('#menu');
     var page = document.querySelector('#site-page');
     if (!folha) return;
-    var abrir = $$('[data-menu-abrir]');
-    var ultimoFoco = null;
+    var raiz = document.documentElement;
+    var abrir = document.querySelector('[data-menu-abrir]');
+    var fecharBotao = folha.querySelector('[data-menu-fechar]');
+    var conteudo = folha.querySelector('.folha__conteudo');
+    var posicao;
     function focaveis() { return $$('a[href], button:not([disabled])', folha); }
     function fechar() {
+      if (folha.hidden) return;
       folha.inert = true;
       folha.hidden = true;
       if (page) page.inert = false;
-      document.documentElement.style.overflow = '';
-      abrir.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-      if (ultimoFoco) ultimoFoco.focus();
+      raiz.removeAttribute('data-menu-aberto');
+      document.body.style.removeProperty('--menu-scroll');
+      window.scrollTo({ top: posicao, behavior: 'instant' });
+      abrir.setAttribute('aria-expanded', 'false');
+      document.dispatchEvent(new Event('menu:alterado'));
+      abrir.focus({ preventScroll: true });
     }
-    function abre(e) {
-      ultimoFoco = e.currentTarget;
+    function abre() {
+      posicao = Math.max(0, window.scrollY);
+      document.body.style.setProperty('--menu-scroll', -posicao + 'px');
+      raiz.setAttribute('data-menu-aberto', '');
       folha.inert = false;
       folha.hidden = false;
+      conteudo.scrollTop = 0;
+      fecharBotao.focus({ preventScroll: true });
       if (page) page.inert = true;
-      document.documentElement.style.overflow = 'hidden';
-      abrir.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
-      var atual = folha.querySelector('[aria-current="page"]') || focaveis()[0];
-      if (atual) atual.focus();
+      abrir.setAttribute('aria-expanded', 'true');
+      document.dispatchEvent(new Event('menu:alterado'));
     }
-    abrir.forEach(function (b) { b.addEventListener('click', abre); });
-    $$('[data-menu-fechar]', folha).forEach(function (b) { b.addEventListener('click', fechar); });
+    abrir.addEventListener('click', abre);
+    fecharBotao.addEventListener('click', fechar);
     folha.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(); });
     document.addEventListener('keydown', function (e) {
       if (folha.hidden) return;
@@ -488,7 +497,7 @@
 
   function init() {
     menu();
-    topoDesktop();
+    topoInteligente();
     abertura();
     filtro();
     initTabs();

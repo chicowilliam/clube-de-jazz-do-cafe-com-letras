@@ -107,6 +107,7 @@ const NAV_EXTRA = [
 ];
 
 const LOGO = '<img src="/assets/img/marca/logo-clube-de-jazz-branco.png" alt="Clube de Jazz do Café com Letras" width="720" height="363">';
+const MENU_ICON = '<svg class="menu-icone" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h22"/><path d="M2 13h22"/><path d="M2 19h22"/></svg>';
 export const chancela = () => `<div class="chancela"><span class="chancela__rotulo">Patrocínio</span>
   <a href="https://captamed.com.br" target="_blank" rel="noopener"><img src="/assets/img/patrocinio/captamed-branco.png" alt="CaptaMed" width="900" height="246"></a>
   <a href="https://mipengenharia.com.br" target="_blank" rel="noopener"><img class="mip" src="/assets/img/patrocinio/grupo-mip-branco.png" alt="Grupo MIP" width="504" height="231"></a>
@@ -118,7 +119,7 @@ export function topo(ativo, { home = false } = {}) {
 <header class="topo${home ? ' topo--sobre' : ''}">
   <div class="wrap topo__in">
     <a class="topo__logo" href="/">${LOGO}</a>
-    <button class="topo__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu-abrir><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="topo__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu-abrir>${MENU_ICON}</button>
     <nav class="nav" aria-label="Principal"><ul>${itens}</ul></nav>
     ${home ? `<div class="topo__acoes topo__chancela">${chancela()}</div>` : ''}
   </div>
@@ -137,15 +138,14 @@ export function folha(ativo, site) {
   const itens = [...NAV, ...NAV_EXTRA]
     .map((n) => `<li><a href="${n.href}"${n.key === ativo ? ' aria-current="page"' : ''}><span>${n.label}</span>${n.desc ? `<small>${n.desc}</small>` : ''}</a></li>`).join('');
   return `<div class="folha" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="folha__topo"><a href="/">${LOGO}</a><button class="topo__menu" type="button" aria-label="Fechar menu" data-menu-fechar>${MENU_ICON}</button></div>
   <div class="folha__conteudo">
-    <div class="folha__topo"><a href="/">${LOGO}</a></div>
     <nav aria-label="Menu do celular"><ul>${itens}</ul></nav>
     <div class="folha__info">
       <p>${esc(site.address.street)}, ${esc(site.address.district)}</p>
       <p>Terça a sábado, a partir das 19h</p>
     </div>
   </div>
-  <button class="btn btn--bloco folha__fechar" type="button" data-menu-fechar>Fechar menu</button>
 </div>`;
 }
 
