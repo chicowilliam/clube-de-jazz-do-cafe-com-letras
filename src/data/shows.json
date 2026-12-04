@@ -1843,6 +1843,120 @@
       "escola": false
     },
     {
+      "id": 2612211,
+      "slug": "2026-12-21-outra-musica-trio-pacifico",
+      "date": "2026-12-21",
+      "weekday": "Segunda",
+      "title": "Trio Pacífico: Beethoven, Brahms e Brasil",
+      "subtitle": "Entrada gratuita",
+      "tags": [
+        "Música de câmara",
+        "Música Instrumental Brasileira"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro show - Trio Pacífico",
+          "value": "20:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita, sujeita à lotação da casa"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/visite/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar. Sujeito à lotação da casa",
+      "youtube": "2-Ohc37GSrU",
+      "image": "/assets/img/shows/2026-12-21-outra-musica-trio-pacifico.jpg",
+      "description": [
+        "Nesta segunda-feira, 21 de dezembro, o Clube de Jazz abre a série Outra Música, com dois shows de entrada gratuita, sujeita à lotação da casa: o Trio Pacífico às 20h e, em seguida, o Vinícius Mendes Quarteto, às 21h30. A casa abre às 19h.",
+        "Trio Pacífico",
+        "O Trio Pacífico nasceu do encontro inesperado de Camila Pacífico e Evan Megaro enquanto tocavam na banda de Telo Borges, em 2026, e as conversas os levaram ao desejo mútuo de retornar à música de câmara e, possivelmente, formar um trio. Logo depois, Evan convidou Martha Pacífico para completar o grupo, sem saber que ela era irmã de Camila! Com uma paixão compartilhada pela música clássica, pela música brasileira e por temas populares, o Trio Pacífico busca revigorar o público com música acústica ao vivo em todo o seu esplendor, nuances e vibração.",
+        "Martha Pacífico, de Belo Horizonte, graduou-se em Violino pela Universidade Estadual de Minas Gerais em 2004 e cursou Violino na Universidade Federal do Rio de Janeiro, na classe do professor Michel Bessler. Venceu diversos concursos para jovens instrumentistas e atuou como solista junto às orquestras Sinfônica de Minas Gerais, Sinfônica da Bahia e Sinfônica da Universidade Federal de Minas Gerais. Foi a única brasileira selecionada para as edições de 2003 e 2004 do Schleswig-Holstein Musik Festival, na Alemanha. Atualmente, integra a Orquestra Filarmônica de Minas Gerais.",
+        "Camila Pacífico, violoncelista de Belo Horizonte, foi premiada no Concurso Nacional de Cordas Pró-Música, em Juiz de Fora, nas edições de 1999 e 2001. Venceu o concurso Jovens Solistas da Orquestra Sinfônica da Bahia em 2000 e foi escolhida Artista Revelação em Belo Horizonte em 2001. Em 2006 e 2007, participou da Verbier Festival Orchestra, em turnês pela Ásia, pelos Estados Unidos e por diversos países europeus, sob a direção de maestros como Charles Dutoit, James Levine, Zubin Mehta, Esa-Pekka Salonen e Herbert Blomstedt. De 2008 a 2010, cursou mestrado na classe do professor Antonio Meneses na Escola Superior de Música de Berna, na Suíça, onde atuou na Sinfônica de Biel. Atualmente, integra a Orquestra Filarmônica de Minas Gerais.",
+        "Evan Alexander Megaro, pianista de Nova Jérsei (EUA), é bacharel em Artes Musicais pela Universidade Estadual de Nova Jérsei. Após sofrer graves lesões ligamentares nas mãos em 2004, parou de tocar piano e reabilitou as mãos pela Técnica Taubman no Golandsky Institute, em Nova York, até 2010. No mesmo ano, veio para o Brasil para cursar o mestrado em Práticas Interpretativas na Universidade Federal do Rio de Janeiro, concluído em 2013, e, depois, o doutorado em Performance Musical na Universidade Federal de Minas Gerais. Apresenta música erudita, choro, jazz e MPB e é artista residente do Clube de Jazz do Café com Letras e do IDEA Centro Cultural.",
+        "No programa: Trio Arquiduque, Op. 97, de Beethoven; Danças Húngaras, de Brahms; O Trenzinho do Caipira, de Villa-Lobos; Cais (Milton Nascimento e Ronaldo Bastos), Luiza (Antonio Carlos Jobim) e Ponteio (Edu Lobo e Capinan).",
+        "Outra Música",
+        "Outra Música é a nova série do Clube de Jazz que atravessa as fronteiras entre a música erudita, o jazz e a música brasileira: obras do repertório clássico em formatos da música instrumental e popular, e a música brasileira em formações de câmara, fora da sala de concerto. É realizada pelo Instituto Cidades Criativas."
+      ],
+      "formation": [
+        {
+          "name": "Martha Pacífico",
+          "role": "violino"
+        },
+        {
+          "name": "Camila Pacífico",
+          "role": "violoncelo"
+        },
+        {
+          "name": "Evan Megaro",
+          "role": "piano"
+        }
+      ],
+      "source_url": "https://clubedejazzdocafe.com/shows/2026-12-21-outra-musica-trio-pacifico/",
+      "noite": "2026-12-21-outra-musica",
+      "escola": false
+    },
+    {
+      "id": 2612212,
+      "slug": "2026-12-21-outra-musica-vinicius-mendes-quarteto",
+      "date": "2026-12-21",
+      "weekday": "Segunda",
+      "title": "Vinícius Mendes Quarteto: Debussy, Ravel e Satie",
+      "subtitle": "Entrada gratuita",
+      "tags": [
+        "Jazz",
+        "Música Instrumental"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Segundo show - Vinícius Mendes Quarteto",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita, sujeita à lotação da casa"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/visite/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar. Sujeito à lotação da casa",
+      "youtube": "trlPCG4O7Yk",
+      "image": "/assets/img/shows/2026-12-21-outra-musica-vinicius-mendes-quarteto.jpg",
+      "description": [
+        "Nesta segunda-feira, 21 de dezembro, o Clube de Jazz abre a série Outra Música, com dois shows de entrada gratuita, sujeita à lotação da casa: o Trio Pacífico às 20h e, em seguida, o Vinícius Mendes Quarteto, às 21h30. A casa abre às 19h.",
+        "Vinícius Mendes Quarteto",
+        "Satie, Debussy e Ravel viveram na mesma época, e cada um revolucionou a música erudita à sua maneira. Próximos do impressionismo, recorreram às formas curtas de composição, como noturnos, prelúdios e arabescos, e também a ostinatos, harmonias modais e novos timbres orquestrais.",
+        "Tudo isso influenciou fortemente o jazz do século XX. Por isso, neste show, composições dos três são tocadas em forma jazzística, com improvisações e experimentações com a forma.",
+        "No palco, um quarteto clássico de jazz: saxofone e flauta, piano, baixo acústico e bateria.",
+        "Outra Música",
+        "Outra Música é a nova série do Clube de Jazz que atravessa as fronteiras entre a música erudita, o jazz e a música brasileira: obras do repertório clássico em formatos da música instrumental e popular, e a música brasileira em formações de câmara, fora da sala de concerto. É realizada pelo Instituto Cidades Criativas."
+      ],
+      "formation": [
+        {
+          "name": "Vinícius Mendes",
+          "role": "saxofone e flauta"
+        }
+      ],
+      "source_url": "https://clubedejazzdocafe.com/shows/2026-12-21-outra-musica-vinicius-mendes-quarteto/",
+      "noite": "2026-12-21-outra-musica",
+      "escola": false
+    },
+    {
       "id": 1411,
       "slug": "2026-12-22-denise-reis",
       "date": "2026-12-22",
