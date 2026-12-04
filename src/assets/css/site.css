@@ -412,6 +412,18 @@ button { font: inherit; color: inherit; }
   .gig__cta { margin-left: 0; }
 }
 .gig--aviso .gig__data { color: var(--lilas); }
+/* Noite com mais de um show (campo "noite" em shows.json): uma data só, sem linha entre os shows, fio mostarda ligando a noite.
+   As regras dependem de o show seguinte estar visível, para o filtro da agenda não deixar um show sem data. */
+.gig__noite { display: none; }
+.gig--noite:has(+ .gig--noite-seq:not([hidden])) { border-bottom: 0; }
+.gig--noite:has(+ .gig--noite-seq:not([hidden])) .gig__in { padding-bottom: var(--s3); }
+.gig--noite:has(+ .gig--noite-seq:not([hidden])) .gig__noite { display: block; font: italic 600 14px/1.2 var(--f-texto); color: var(--mostarda); margin-top: var(--s3); }
+.gig--noite:not([hidden]) + .gig--noite-seq .gig__in, .gig--noite-seq:not([hidden]) + .gig--noite-seq .gig__in { padding-top: var(--s3); }
+.gig--noite:not([hidden]) + .gig--noite-seq .gig__data, .gig--noite-seq:not([hidden]) + .gig--noite-seq .gig__data { visibility: hidden; }
+.gig--noite:not([hidden]) + .gig--noite-seq::before, .gig--noite-seq:not([hidden]) + .gig--noite-seq::before {
+  content: ""; position: absolute; left: 3px; top: -6px; bottom: 28px; width: 2px; background: var(--mostarda); pointer-events: none;
+}
+.gig--noite-seq:has(+ .gig--noite-seq:not([hidden])) { border-bottom: 0; }
 .gig--aviso .gig__nome { color: var(--creme); }
 .gig--aviso .gig__foto--aviso { background: var(--superficie); }
 .gig--aviso .gig__hora { margin: 0; font-style: italic; }

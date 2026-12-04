@@ -22,9 +22,11 @@ export function botaoIngressos(m, { classe = '', bloco = false } = {}) {
 /* ------------------------------------------------------------ linha da programação */
 export function gig(m, { foto = true, cabecalho = 'h3' } = {}) {
   const h = cabecalho;
-  return `<li class="gig${m.passado ? ' gig--passado' : ''}" data-cats="${esc(m.categorias.join(' '))}">
+  const noite = m.noitePos === 'inicio' ? ' gig--noite' : m.noitePos === 'seq' ? ' gig--noite-seq' : '';
+  const shows = m.noitePos === 'inicio' ? `<span class="gig__noite" aria-hidden="true">${m.noiteTotal} shows</span>` : '';
+  return `<li class="gig${m.passado ? ' gig--passado' : ''}${noite}" data-cats="${esc(m.categorias.join(' '))}">
   <article class="gig__in">
-    <time class="gig__data" datetime="${m.data}"><span class="sr-only">${esc(m.semana)}, ${dataLonga(m)}</span><span class="gig__dia" aria-hidden="true">${m.dia}</span><span class="gig__semana" aria-hidden="true">${esc(m.semanaCurta)}</span><span class="gig__mes" aria-hidden="true">${month(m).slice(0, 3)}</span></time>
+    <time class="gig__data" datetime="${m.data}"><span class="sr-only">${esc(m.semana)}, ${dataLonga(m)}</span><span class="gig__dia" aria-hidden="true">${m.dia}</span><span class="gig__semana" aria-hidden="true">${esc(m.semanaCurta)}</span><span class="gig__mes" aria-hidden="true">${month(m).slice(0, 3)}</span>${shows}</time>
     ${foto ? `<div class="gig__foto"><img src="${esc(m.imagem)}" alt="" width="600" height="510" loading="lazy" decoding="async"></div>` : ''}
     <div class="gig__corpo">
       <${h} class="gig__nome"><a href="${m.url}" aria-label="${esc(m.titulo)}">${esc(m.nome)}</a> ${statusTag(m)}</${h}>
@@ -52,7 +54,17 @@ export function aviso(m, { foto = true, cabecalho = 'h3' } = {}) {
 </li>`;
 }
 
-export const setlist = (lista, opts = {}) => `<ol class="setlist${opts.compacta ? ' setlist--compacta' : ''}" role="list">\n${lista.map((m) => (m.aviso ? aviso(m, opts) : gig(m, opts))).join('\n')}\n</ol>`;
+// Shows com o mesmo campo "noite" em sequência formam uma noite só: uma data, sem linha entre eles.
+function marcaNoites(lista) {
+  const mesma = (a, b) => a && b && !a.aviso && !b.aviso && a.noite && a.noite === b.noite;
+  return lista.map((m, i) => {
+    if (mesma(lista[i - 1], m)) return { ...m, noitePos: 'seq' };
+    if (!mesma(m, lista[i + 1])) return m;
+    let n = 1; while (mesma(lista[i + n - 1], lista[i + n])) n++;
+    return { ...m, noitePos: 'inicio', noiteTotal: n };
+  });
+}
+export const setlist = (lista, opts = {}) => `<ol class="setlist${opts.compacta ? ' setlist--compacta' : ''}" role="list">\n${marcaNoites(lista).map((m) => (m.aviso ? aviso(m, opts) : gig(m, opts))).join('\n')}\n</ol>`;
 
 /* ------------------------------------------------------------ destaque (próximo show) */
 export function destaque(m, hoje) {
