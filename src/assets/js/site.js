@@ -15,44 +15,66 @@
   function topoDesktop() {
     var topo = document.querySelector('.topo');
     if (!topo) return;
+    var hero = topo.classList.contains('topo--sobre') && document.querySelector('.abertura');
     var desktop = window.matchMedia('(min-width: 900px)');
     var tolerancia = 8;
-    var referencia, quadro, repouso;
+    var referencia, anterior, quadro, repouso;
+    var observador = hero && 'IntersectionObserver' in window ? new IntersectionObserver(rolar) : null;
 
     function posicao() { return Math.max(0, window.scrollY); }
+    function dentroDoHero() { return hero && hero.getBoundingClientRect().bottom > 0; }
+    function interagindo() {
+      return topo.matches(':hover, :focus-within') ||
+        topo.querySelector('details[open], .nav [aria-expanded="true"]');
+    }
     function mostrar() {
       clearTimeout(repouso);
-      topo.removeAttribute('data-recolhido');
+      if (topo.dataset.topo === 'recolhido') topo.dataset.topo = 'visivel';
       referencia = posicao();
     }
     function atualizar() {
       quadro = undefined;
       var atual = posicao();
-      topo.toggleAttribute('data-rolado', atual > tolerancia);
-      if (atual <= tolerancia || topo.matches(':hover, :focus-within') ||
-          topo.querySelector('details[open], .nav [aria-expanded="true"]')) {
-        mostrar();
+      var descendo = atual > anterior;
+      anterior = atual;
+      if (dentroDoHero()) {
+        if (topo.dataset.topo !== 'hero') {
+          clearTimeout(repouso);
+          topo.dataset.topo = 'hero';
+        }
+        referencia = atual;
         return;
       }
-      var delta = atual - referencia;
-      if (topo.hasAttribute('data-recolhido')) {
-        if (delta <= -tolerancia) {
+      if (topo.dataset.topo === 'hero') {
+        // Aplica a posição fixa e o fundo em conjunto, sem animar a troca de contexto.
+        topo.setAttribute('data-topo-trocando', '');
+        topo.dataset.topo = descendo && !interagindo() ? 'recolhido' : 'visivel';
+        topo.getBoundingClientRect();
+        topo.removeAttribute('data-topo-trocando');
+        referencia = atual;
+      } else if (atual <= tolerancia || interagindo()) {
+        mostrar();
+        return;
+      } else if (topo.dataset.topo === 'recolhido') {
+        if (atual - referencia <= -tolerancia) {
           mostrar();
           return;
         }
         referencia = Math.max(referencia, atual);
-      } else if (delta >= tolerancia) {
-        topo.setAttribute('data-recolhido', '');
+      } else if (atual - referencia >= tolerancia) {
+        topo.dataset.topo = 'recolhido';
         referencia = atual;
       } else {
         referencia = Math.min(referencia, atual);
         return;
       }
-      clearTimeout(repouso);
-      repouso = setTimeout(mostrar, 3500);
+      if (topo.dataset.topo === 'recolhido') {
+        clearTimeout(repouso);
+        repouso = setTimeout(mostrar, 3500);
+      }
     }
     function rolar() {
-      if (quadro === undefined) quadro = requestAnimationFrame(atualizar);
+      if (desktop.matches && quadro === undefined) quadro = requestAnimationFrame(atualizar);
     }
     function configurar() {
       window.removeEventListener('scroll', rolar);
@@ -60,9 +82,15 @@
       topo.removeEventListener('focusin', mostrar);
       cancelAnimationFrame(quadro);
       quadro = undefined;
-      mostrar();
-      topo.toggleAttribute('data-rolado', desktop.matches && referencia > tolerancia);
-      if (!desktop.matches) return;
+      clearTimeout(repouso);
+      if (observador) observador.disconnect();
+      if (!desktop.matches) {
+        delete topo.dataset.topo;
+        return;
+      }
+      referencia = anterior = posicao();
+      topo.dataset.topo = dentroDoHero() ? 'hero' : 'visivel';
+      if (observador) observador.observe(hero);
       window.addEventListener('scroll', rolar, { passive: true });
       topo.addEventListener('pointerenter', mostrar, { passive: true });
       topo.addEventListener('focusin', mostrar);

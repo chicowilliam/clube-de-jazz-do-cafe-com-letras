@@ -237,14 +237,18 @@ button { font: inherit; color: inherit; }
 .topo--sobre { position: absolute; left: 0; right: 0; background: transparent; border-bottom: 0; }
 .topo--sobre .topo__in { min-height: 76px; }
 @media (min-width: 900px) {
-  .topo--sobre { position: fixed; }
-  .topo--sobre[data-rolado] { background: var(--fundo); }
-  .topo[data-recolhido]:not(:hover, :focus-within, :has(details[open], .nav [aria-expanded="true"])) {
+  .topo--sobre:is([data-topo="visivel"], [data-topo="recolhido"]) {
+    position: fixed;
+    background: var(--fundo);
+  }
+  .topo[data-topo="recolhido"]:not(:hover, :focus-within, :has(details[open], .nav [aria-expanded="true"])) {
     transform: translateY(-100%);
   }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .topo { transition: transform var(--motion-normal) var(--ease); }
+  .topo:is([data-topo="visivel"], [data-topo="recolhido"]):not([data-topo-trocando]) {
+    transition: transform var(--motion-normal) var(--ease);
+  }
 }
 
 /* Chancela de patrocínio */
