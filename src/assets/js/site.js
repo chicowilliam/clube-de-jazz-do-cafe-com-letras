@@ -4,12 +4,73 @@
    3. Abas Cozinha / Bar no Cardápio
    4. Envio dos formulários para /api/forms (Cloudflare Pages Function)
    5. Botão "Compartilhar" das páginas de show
-   6. Menu em tela cheia no celular */
+   6. Menu em tela cheia no celular
+   7. Cabeçalho responsivo ao scroll no desktop */
 (function () {
   'use strict';
 
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function topoDesktop() {
+    var topo = document.querySelector('.topo');
+    if (!topo) return;
+    var desktop = window.matchMedia('(min-width: 900px)');
+    var tolerancia = 8;
+    var referencia, quadro, repouso;
+
+    function posicao() { return Math.max(0, window.scrollY); }
+    function mostrar() {
+      clearTimeout(repouso);
+      topo.removeAttribute('data-recolhido');
+      referencia = posicao();
+    }
+    function atualizar() {
+      quadro = undefined;
+      var atual = posicao();
+      topo.toggleAttribute('data-rolado', atual > tolerancia);
+      if (atual <= tolerancia || topo.matches(':hover, :focus-within') ||
+          topo.querySelector('details[open], .nav [aria-expanded="true"]')) {
+        mostrar();
+        return;
+      }
+      var delta = atual - referencia;
+      if (topo.hasAttribute('data-recolhido')) {
+        if (delta <= -tolerancia) {
+          mostrar();
+          return;
+        }
+        referencia = Math.max(referencia, atual);
+      } else if (delta >= tolerancia) {
+        topo.setAttribute('data-recolhido', '');
+        referencia = atual;
+      } else {
+        referencia = Math.min(referencia, atual);
+        return;
+      }
+      clearTimeout(repouso);
+      repouso = setTimeout(mostrar, 3500);
+    }
+    function rolar() {
+      if (quadro === undefined) quadro = requestAnimationFrame(atualizar);
+    }
+    function configurar() {
+      window.removeEventListener('scroll', rolar);
+      topo.removeEventListener('pointerenter', mostrar);
+      topo.removeEventListener('focusin', mostrar);
+      cancelAnimationFrame(quadro);
+      quadro = undefined;
+      mostrar();
+      topo.toggleAttribute('data-rolado', desktop.matches && referencia > tolerancia);
+      if (!desktop.matches) return;
+      window.addEventListener('scroll', rolar, { passive: true });
+      topo.addEventListener('pointerenter', mostrar, { passive: true });
+      topo.addEventListener('focusin', mostrar);
+    }
+    desktop.addEventListener('change', configurar);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) configurar(); });
+    configurar();
+  }
 
   /* 1. Menu do celular ------------------------------------------------- */
   function menu() {
@@ -399,6 +460,7 @@
 
   function init() {
     menu();
+    topoDesktop();
     abertura();
     filtro();
     initTabs();
