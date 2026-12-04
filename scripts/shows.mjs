@@ -56,6 +56,8 @@ export function prepareShows(data, { now = new Date(), buildDate, assetDir }) {
     for (const key of ['title', 'tickets_label']) check(nonempty(show[key]), `${key} obrigatório`);
     check(typeof show.subtitle === 'string', 'subtitle deve ser texto');
     check(typeof show.escola === 'boolean', 'escola deve ser booleano');
+    check(show.noite === undefined || (typeof show.noite === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(show.noite)),
+      'noite deve ser um identificador (ex.: 2026-12-07-nova-onda) que liga shows da mesma noite');
     for (const key of ['tickets_url', 'source_url']) check(isHttps(show[key]), `${key} deve ser uma URL HTTPS válida`);
     check(typeof show.youtube === 'string' && /^(?:[\w-]{11})?$/.test(show.youtube), 'youtube deve ser um ID válido ou vazio');
     check(typeof show.image === 'string' && /^\/assets\/img\/(?:[\w-]+\/)*[\w-]+\.(?:jpe?g|png|webp|avif|gif)$/i.test(show.image) &&

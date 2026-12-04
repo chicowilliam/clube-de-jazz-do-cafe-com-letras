@@ -290,7 +290,7 @@ function showView(s, { today, upcomingSlugs }, { destaque = false, hoje = false 
     nome, titulo: s.title, nomeCurto: escolaName(s), sub: [complemento, s.subtitle].filter(Boolean),
     imagem: s.image, url: showUrl(s), categorias: s.categories,
     tags: s.tags.join(' · '), inicio: hora(firstStart(s)), horario: destaque ? timesLong(s, hoje) : timesShort(s),
-    passado,
+    passado, noite: s.noite || '',
     status: passado ? 'encerrado' : availability || (s.date === today ? 'hoje' : ''),
     ingressos: { url: s.tickets_url, rotulo: s.tickets_label },
   };
