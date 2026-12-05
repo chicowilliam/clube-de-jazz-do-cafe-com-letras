@@ -13,6 +13,8 @@
  * Sem FORMS_WEBHOOK_URL a função responde 503 e o site avisa o visitante que o envio
  * ainda não está ativo — nada é simulado como enviado.
  */
+import { newsletterConfigured, subscribeNewsletter } from './_newsletter.js';
+
 const FORMS = new Set(['newsletter', 'festival', 'eventos', 'escola']);
 const MAX = 4000;
 
@@ -26,8 +28,6 @@ export async function onRequestPost({ request, env }) {
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (allowed.length && origin && !allowed.includes(origin)) return json(403, { ok: false, message: 'Origem não permitida.' });
 
-  if (!env.FORMS_WEBHOOK_URL) return json(503, { ok: false, message: 'Envio ainda não configurado.' });
-
   let data;
   try {
     const text = await request.text();
@@ -39,6 +39,17 @@ export async function onRequestPost({ request, env }) {
   if (!data || typeof data !== 'object') return json(400, { ok: false, message: 'Dados inválidos.' });
   if (data.website) return json(200, { ok: true }); // campo-isca preenchido: robô; ignora em silêncio
   if (!FORMS.has(data.form)) return json(400, { ok: false, message: 'Formulário desconhecido.' });
+  if (data.form === 'newsletter' && newsletterConfigured(env)) {
+    const email = typeof data.email === 'string' ? data.email.trim() : '';
+    if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json(400, { ok: false, message: 'Informe um e-mail válido.' });
+    }
+    const status = await subscribeNewsletter(email, env);
+    if (status === 200) return json(200, { ok: true });
+    return json(status, { ok: false, message: status === 503
+      ? 'Envio ainda não configurado.' : 'Não foi possível enviar agora. Tente novamente.' });
+  }
+  if (!env.FORMS_WEBHOOK_URL) return json(503, { ok: false, message: 'Envio ainda não configurado.' });
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) return json(400, { ok: false, message: 'Informe um e-mail válido.' });
 
   const clean = {};
