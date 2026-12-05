@@ -51,3 +51,23 @@ test('demais formulários e ambiente legado preservam o webhook existente', asyn
   assert.equal((await submit(newsletter, legacy)).status, 200);
   assert.equal(send.mock.callCount(), 2);
 });
+
+test('409 só é sucesso quando a lista confirma a inscrição ativa do mesmo e-mail', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const methods = [];
+  let contact = { email: newsletter.email, status: 'active', email_status: 'active' };
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    methods.push(options.method ?? 'GET');
+    if (options.method === 'POST') return new Response(null, { status: 409 });
+    const lookup = new URL(url);
+    assert.equal(lookup.pathname, '/lists/3/contacts');
+    assert.equal(lookup.searchParams.get('email'), newsletter.email);
+    return Response.json({ items: [ { base: contact } ] });
+  });
+  assert.equal((await submit(newsletter)).status, 200);
+  contact = { ...contact, email_status: 'inactive' };
+  assert.equal((await submit(newsletter)).status, 502);
+  contact = { ...contact, email_status: 'active', email: 'outro@example.test' };
+  assert.equal((await submit(newsletter)).status, 502);
+  assert.deepEqual(methods, ['POST', 'GET', 'POST', 'GET', 'POST', 'GET']);
+});
