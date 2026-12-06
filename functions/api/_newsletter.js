@@ -16,7 +16,7 @@ export async function subscribeNewsletter(email, env) {
       method: 'POST',
       headers: { Apikey: key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ base: { email } }),
-      redirect: 'error',
+      redirect: 'manual',
       signal,
     });
     void response.body?.cancel().catch(() => {});
@@ -24,7 +24,7 @@ export async function subscribeNewsletter(email, env) {
     if (response.status === 409) {
       const query = new URLSearchParams({ email, limit: '10' });
       const lookup = await fetch(url + '?' + query, {
-        headers: { Apikey: key }, redirect: 'error', signal,
+        headers: { Apikey: key }, redirect: 'manual', signal,
       });
       if (lookup.ok) {
         const { items } = await lookup.json();
