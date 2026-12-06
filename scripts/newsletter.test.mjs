@@ -16,7 +16,7 @@ test('newsletter envia somente o e-mail à lista configurada no E-goi', async (t
     assert.equal(url, 'https://api.egoiapp.com/lists/3/contacts');
     assert.equal(options.method, 'POST');
     assert.equal(options.headers.Apikey, 'fixture');
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual');
     assert.deepEqual(JSON.parse(options.body), { base: { email: newsletter.email } });
     return new Response(null, { status: 201 });
   });
@@ -70,4 +70,14 @@ test('409 só é sucesso quando a lista confirma a inscrição ativa do mesmo e-
   contact = { ...contact, email_status: 'active', email: 'outro@example.test' };
   assert.equal((await submit(newsletter)).status, 502);
   assert.deepEqual(methods, ['POST', 'GET', 'POST', 'GET', 'POST', 'GET']);
+});
+
+test('não segue redirecionamentos do E-goi nem encaminha a chave a outro destino', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const send = t.mock.method(globalThis, 'fetch', async (_, options) => {
+    assert.equal(options.redirect, 'manual');
+    return Response.redirect('https://outro.example.test/', 302);
+  });
+  assert.equal((await submit(newsletter)).status, 502);
+  assert.equal(send.mock.callCount(), 1);
 });
