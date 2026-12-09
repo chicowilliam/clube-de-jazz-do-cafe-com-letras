@@ -1,4 +1,81 @@
 {
   "primeiroAno": 2027,
-  "apoiadores": []
+  "apoiadores": [
+    {
+      "nomePublico": "João Hilário de Ávila Valgas Filho",
+      "cota": "jam-session",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Renato Martins Assuncao",
+      "cota": "jam-session",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Philipe Marques Carvalho Maciel",
+      "cota": "jam-session",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Rafa Prado",
+      "cota": "swing",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Sergio Paulo Da Silveira Nascimento",
+      "cota": "swing",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Rafhael Levino Dantas",
+      "cota": "swing",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Carla Viana Coscarella",
+      "cota": "swing",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Roberta Cristina Silva Alves",
+      "cota": "groove",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "cota": "groove",
+      "ano": 2027,
+      "autorizaPublicar": false,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Thomas Kromann",
+      "cota": "groove",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    },
+    {
+      "nomePublico": "Gustavo Oliveira Rocha Gomes",
+      "cota": "groove",
+      "ano": 2027,
+      "autorizaPublicar": true,
+      "origem": "Doare (adesão dez/2025)"
+    }
+  ]
 }
