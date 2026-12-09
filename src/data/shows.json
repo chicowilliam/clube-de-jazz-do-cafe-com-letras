@@ -1392,7 +1392,7 @@
       "youtube": "",
       "image": "/assets/img/shows/1403.jpg",
       "description": [
-        "“Soy Sosa – um Tributo à Mercedes Sosa” com a compositora e cantora Lívia Itaborahy. Intimista e envolvente, o show relembra um pouco da trajetória artística de Mercedes Sosa. No repertório, canções interpretadas em português e espanhol como \"Todo Cambia\" de Julio Numhauser e os clássicos \"Gracias a La Vida\" e \"Volver a los 17\" de autoria da compositora chilena Violeta Parra, além de “Maria Maria” e “San Vicente” de Milton Nascimento. A apresentação conta com a participação do pianista Arnon Oliveira.",
+        "“Soy Sosa – um Tributo à Mercedes Sosa” com a compositora e cantora Lívia Itaborahy. Intimista e envolvente, o show relembra um pouco da trajetória artística de Mercedes Sosa. No repertório, canções interpretadas em português e espanhol como \"Todo Cambia\" de Julio Numhauser e os clássicos \"Gracias a La Vida\" e \"Volver a los 17\" de autoria da compositora chilena Violeta Parra, além de “Maria Maria” e “San Vicente” de Milton Nascimento. A apresentação conta com a participação do pianista Arnon Oliveira e do percussionista Camilo Bernales.",
         "Lívia se formou em canto lírico pela fundação Clovis Salgado, e se graduou em educação musical pela UEMG. Atualmente cursa seu mestrado em Performance pelo Programa de Pós-graduação em Música da UFMG. Participou como compositora de festivais da canção como o FEMUVRE, FEMPEL e Festival de Música das Minas Gerais onde foi finalista por dois anos. Em 2013 foi selecionada como intérprete pelo Edital do Projeto Elas de Minas e em 2014 participou do programa The Voice Brasil onde interpretou a canção Vieste de Ivan Lins. Em 2016 passou uma temporada de investigação na Argentina onde cursou matérias como Tango e ritmos latinoamericanos. Participou como compositora e intérprete de mostras como Mulheres Criando e Sonora e em 2018 foi selecionada pelo edital do Sarau Minas Tênis Clube para interpretar Ivan Lins. Atualmente é intérprete convidada do programa de fados, tangos e clássicos da música Brasileira da Orquestra Ouro Preto e se apresenta com o Show SOY SOSA – Um tributo a Mercedes Sosa.",
         "Arnon Oliveira é pianista, maestro, professor e pesquisador. Graduado em Piano e Regência pela Escola de Música da UFMG, onde hoje leciona Regência, é coordenador do Núcleo de Música Coral e dos corais do Centro de Musicalização Integrada (CMI) da UFMG e regente e diretor artístico do Coro Madrigale."
       ],
@@ -1404,6 +1404,10 @@
         {
           "name": "Arnon Oliveira",
           "role": "piano"
+        },
+        {
+          "name": "Camilo Bernales",
+          "role": "percussão"
         }
       ],
       "source_url": "https://bileto.sympla.com.br/event/130011",
