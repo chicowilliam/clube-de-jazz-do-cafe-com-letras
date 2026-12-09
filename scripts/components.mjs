@@ -208,7 +208,7 @@ export function rodape(site) {
       </section>
     </div>
     <div class="rodape__base">
-      <div style="display: grid; gap: var(--s3)">
+      <div>
         <a href="/">${LOGO.replace('<img ', '<img class="logo" loading="lazy" ')}</a>
         <p>Realização: Instituto Cidades Criativas</p>
         <p>Clube de Jazz do Café com Letras · Belo Horizonte</p>
