@@ -506,5 +506,13 @@
     initPending();
     initArchiveVideos();
   }
+  function redirectLegacySupport() {
+    var hash = location.hash;
+    if (location.pathname !== '/o-clube/' || !/^#(?:amigos|cota-(?:groove|swing|jam-session)|festival-(?:so-bigs|piano-duo|savassi-festival))$/.test(hash)) return;
+    location.replace('/amigos-do-clube/' + location.search + (hash === '#amigos' ? '' : hash));
+  }
+  redirectLegacySupport();
+  window.addEventListener('hashchange', redirectLegacySupport);
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

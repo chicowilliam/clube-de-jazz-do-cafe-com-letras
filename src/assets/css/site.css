@@ -804,10 +804,10 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .show__quando time { display: contents; }
 
 /* Composições da Escola, dos Amigos e de eventos */
-.escola-home, .amigos-home, .amigos-abertura, .eventos-home { gap: var(--s6); }
+.escola-home, .amigos-home, .eventos-home { gap: var(--s6); }
 .escola-home > .cabeca, .amigos-home > .cabeca,
-.amigos-abertura > .cabeca, .eventos-home > .cabeca { margin-bottom: 0; min-width: 0; }
-.escola-home .t-1, .amigos-abertura .t-1 { font-size: clamp(44px, 8vw, 100px); }
+.eventos-home > .cabeca { margin-bottom: 0; min-width: 0; }
+.escola-home .t-1 { font-size: clamp(44px, 8vw, 100px); }
 .escola-home .t-1 { line-height: .94; text-wrap: wrap; }
 .escola-home .t-4 { margin-bottom: var(--s4); }
 .escola-home .lista--datas > li { grid-template-columns: minmax(72px, max-content) minmax(0, 1fr); }
@@ -823,9 +823,9 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .amigos-home__grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
-  .escola-home, .amigos-abertura { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); }
+  .escola-home { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); }
   .amigos-home, .eventos-home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7); }
-  .escola-home, .amigos-home, .amigos-abertura, .eventos-home { align-items: center; }
+  .escola-home, .amigos-home, .eventos-home { align-items: center; }
 }
 
 /* Abertura e navegação mobile */
@@ -904,3 +904,66 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 }
 @keyframes pagina-entra { from { opacity: 0; transform: translateX(var(--motion-pagina)); } }
 @keyframes painel-entra { from { opacity: .65; transform: translateY(var(--motion-passo)); } }
+
+/* Amigos do Clube */
+.amigos-abertura, .amigos-passos { display: grid; gap: var(--s6); }
+.amigos-abertura__texto .lead { margin: 0 0 var(--s5); }
+.amigos-abertura .t-1 { font-size: clamp(38px, 11.5vw, 64px); line-height: .94; }
+.amigos-quebra { display: none; }
+.amigos-abertura .sobretitulo, .mural .sobretitulo {
+  margin: 0 0 var(--s4); color: var(--lilas); font-size: var(--t-meta); font-style: italic;
+}
+.amigos-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.amigos-acoes .btn { border-radius: 12px; }
+.secao + .mural { padding-top: var(--secao); }
+.mural { background: #263B1A url("/assets/img/idv/arte-11.jpg") center / cover no-repeat; overflow: clip; }
+.mural__painel { position: relative; isolation: isolate; padding: var(--s6) var(--s4); color: var(--creme); }
+.mural__painel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(-.4deg);
+  background: linear-gradient(#263b1af7, #263b1af7), url("/assets/img/idv/arte-11.jpg") center / cover, #263B1A;
+}
+.mural__painel .t-2 { font-size: clamp(32px, 5.4vw, 76px); }
+.mural__cota, .mural__festivais, .mural__vazio {
+  margin: var(--s5) 0 0; padding-top: var(--s5); border-top: 1px solid var(--linha-forte);
+}
+.mural__cota, .mural__festivais-grade { display: grid; gap: var(--s4); }
+.mural__rotulo { font: 900 var(--t-ui)/1.25 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--mostarda); }
+.mural__festivais > .mural__rotulo { color: var(--lilas); margin-bottom: var(--s4); }
+.mural__contagem { margin: var(--s1) 0 0; font-size: var(--t-meta); font-style: italic; }
+.mural__nomes { margin: 0; padding: 0; list-style: none; font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mural__nomes--jam-session { font: 900 var(--t-4)/1.17 var(--f-display); text-transform: uppercase; }
+.mural__nomes--swing { font-size: clamp(18px, 2vw, 24px); font-style: italic; line-height: 1.4; }
+.mural__nomes--jam-session li, .mural__nomes--swing li { display: inline; }
+.mural__nomes--jam-session li:not(:last-child)::after, .mural__nomes--swing li:not(:last-child)::after {
+  content: " · "; color: var(--lilas); padding-inline: .22em;
+}
+.mural__nomes--groove { columns: 2; column-gap: var(--s3); }
+.mural__nomes--groove li { break-inside: avoid; }
+.mural__acoes { margin-top: var(--s6); }
+.mural__acoes p { margin: 0; padding: var(--s1) var(--s2); color: var(--fundo); background: var(--mostarda); font-size: var(--t-meta); font-style: italic; }
+.amigos-cotas .cota__nome { font-size: var(--t-3); }
+.amigos-cotas .link-forte:hover { color: var(--azul); }
+.amigos-passos > .cabeca { margin-bottom: 0; }
+.amigos-passos__lista { counter-reset: passos; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--creme); }
+.amigos-passos__lista li { counter-increment: passos; position: relative; padding: var(--s3) 0 var(--s3) 3em; border-bottom: 1px solid var(--linha-forte); }
+.amigos-passos__lista li::before { content: counter(passos, decimal-leading-zero); position: absolute; left: 0; font: 900 var(--t-4)/1.1 var(--f-display); }
+.amigos-passos__lista p { margin: 0; font-size: var(--t-meta); color: var(--creme-2); }
+@media (min-width: 900px) {
+  .amigos-abertura { grid-template-columns: 7fr 5fr; align-items: end; gap: var(--s7); }
+  .amigos-abertura .t-1 { font-size: clamp(64px, 8.5vw, 148px); line-height: var(--entrelinha-titulo); }
+  .amigos-quebra { display: initial; }
+  .mural__painel { width: 82%; margin-inline-start: auto; padding: var(--s8); }
+  .mural__painel::before { transform: rotate(-1.1deg); }
+  .mural__cota { grid-template-columns: 1fr 3fr; }
+  .mural__festivais-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mural__nomes--groove { columns: 4; }
+  .amigos-passos { grid-template-columns: 4fr 5fr; gap: var(--s8); }
+}
+@media (min-width: 900px) and (max-width: 1140px) {
+  .topo__in { gap: var(--s3); }
+  .nav ul { gap: 0; }
+  .nav a { padding-inline: 6px; white-space: nowrap; }
+  .topo__chancela .chancela { gap: var(--s2); }
+  .topo__chancela .chancela img { height: 18px; }
+  .topo__chancela .chancela img.mip { height: 22px; }
+}

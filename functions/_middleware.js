@@ -11,7 +11,8 @@ export async function serveSchedule({ request, env, next }, now = Date.now()) {
 
   const today = dateInSaoPaulo(now);
   const chosen = variants.findLast(([date, end]) => date < today || (date === today && (end === null || end <= now)));
-  const url = new URL((chosen ?? variants[0])[2], request.url);
+  const variant = chosen ?? variants[0];
+  const url = new URL(variant[2], request.url);
   const asset = await env.ASSETS.fetch(new Request(url, { method: request.method, redirect: 'manual' }));
   const headers = new Headers(asset.headers);
   headers.set('Cache-Control', 'no-store');
@@ -21,6 +22,13 @@ export async function serveSchedule({ request, env, next }, now = Date.now()) {
     return new Response(null, { status: 503, headers });
   }
   const response = new Response(asset.body, { headers });
+  if (pathname === '/amigos-do-clube/' && request.method === 'GET') {
+    const year = today.slice(0, 4);
+    if (year <= variant[0].slice(0, 4)) return response;
+    return new HTMLRewriter().on('[data-mural-ano]', {
+      element(element) { element.setInnerContent(year); },
+    }).transform(response);
+  }
   if (pathname !== '/' || request.method !== 'GET') return response;
   const stats = await readStatistics(env);
   if (!stats) return response;

@@ -97,13 +97,13 @@ export const NAV = [
   { key: 'aovivo', href: '/ao-vivo/', label: 'Ao vivo', desc: 'no YouTube' },
   { key: 'escola', href: '/escola-do-jazz/', label: 'Escola do Jazz', desc: 'formação' },
   { key: 'festivais', href: '/festivais/', label: 'Festivais', desc: '2027' },
-  { key: 'clube', href: '/o-clube/', label: 'O Clube', desc: 'história e apoio' },
+  { key: 'clube', href: '/o-clube/', label: 'O Clube', desc: 'história' },
+  { key: 'amigos', href: '/amigos-do-clube/', label: 'Amigos do Clube', desc: 'apoie e veja o mural' },
   { key: 'visite', href: '/visite/', label: 'Visite', desc: 'endereço, horários, cardápio' },
 ];
 const NAV_EXTRA = [
   { key: 'cardapio', href: '/cardapio/', label: 'Cardápio' },
   { key: 'eventos', href: '/eventos/', label: 'Eventos e empresas' },
-  { key: 'amigos', href: '/o-clube/#amigos', label: 'Amigos do Clube' },
 ];
 
 const LOGO = '<img src="/assets/img/marca/logo-clube-de-jazz-branco.png" alt="Clube de Jazz do Café com Letras" width="720" height="363">';
@@ -183,10 +183,10 @@ export function rodape(site) {
       <nav class="rodape__col" aria-labelledby="r-clube">
         <h2 id="r-clube">O Clube</h2>
         <ul>
-          ${NAV.map(({ href, label }) => `<li><a class="link" href="${href}">${label}</a></li>`).join('')}
+          ${NAV.filter(({ key }) => key !== 'amigos').map(({ href, label }) => `<li><a class="link" href="${href}">${label}</a></li>`).join('')}
           <li><a class="link" href="/cardapio/">Cardápio</a></li>
           <li><a class="link" href="/eventos/">Eventos e empresas</a></li>
-          <li><a class="link" href="/o-clube/#amigos">Amigos do Clube</a></li>
+          <li><a class="link" href="/amigos-do-clube/">Amigos do Clube</a></li>
           <li><a class="link" href="/visite/#perguntas">Perguntas frequentes</a></li>
         </ul>
       </nav>

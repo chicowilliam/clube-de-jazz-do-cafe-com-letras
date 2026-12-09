@@ -19,6 +19,7 @@ import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { firstStart, prepareShows, scheduleOn } from './shows.mjs';
 import { addDays } from './schedule-clock.mjs';
+import { prepararMural, renderMural } from './amigos.mjs';
 import * as C from './components.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +38,8 @@ const initialSchedule = prepareShows(readJSON('data/shows.json'), {
   assetDir: new URL('../src/assets/', import.meta.url),
 });
 const { shows: SHOWS } = initialSchedule;
+const mural = prepararMural(readJSON('data/amigos.json'));
+const AMIGOS_PATH = '/amigos-do-clube/';
 // Avisos da agenda (férias coletivas, evento fechado): aparecem na Home e na Agenda, sem página própria nem ingresso.
 const AVISOS = (readJSON('data/shows.json').avisos || []).map((a, i) => {
   const ok = a && /^\d{4}-\d{2}-\d{2}$/.test(a.date) && /^\d{4}-\d{2}-\d{2}$/.test(a.until || a.date) && typeof a.title === 'string' && a.title.trim();
@@ -508,9 +511,10 @@ const STATIC = [
   { src: 'festivais', path: '/festivais/', nav: 'festivais', title: 'Festivais · Clube de Jazz do Café com Letras', description: 'Só Bigs, Festival de Big Bands (14 a 16/5/2027), e Piano Duo, Festival de Duos de Pianos (13 a 17/7/2027), no Clube de Jazz.' },
   { src: 'eventos', path: '/eventos/', nav: 'eventos', title: 'Eventos e empresas · Clube de Jazz do Café com Letras', description: 'Eventos corporativos com música ao vivo para até 97 pessoas no Clube de Jazz do Café com Letras, na Savassi.' },
   { src: 'cardapio', path: '/cardapio/', nav: 'cardapio', title: 'Cardápio · Clube de Jazz do Café com Letras', description: 'Tira-gostos e porções, pratos, sobremesas, coquetéis autorais, vinhos e cervejas do Clube de Jazz do Café com Letras.' },
-  { src: 'o-clube', path: '/o-clube/', nav: 'clube', title: 'O Clube e Amigos do Clube · Clube de Jazz do Café com Letras', description: 'Jazz de perto, no coração da Savassi. O Clube de Jazz do Café com Letras, o palco, as bandas residentes e o programa Amigos do Clube.' },
+  { src: 'o-clube', path: '/o-clube/', nav: 'clube', title: 'O Clube · Clube de Jazz do Café com Letras', description: 'Jazz de perto, no coração da Savassi. O Clube de Jazz do Café com Letras, o palco e as bandas residentes.' },
+  { src: 'amigos-do-clube', path: AMIGOS_PATH, nav: 'amigos', title: 'Amigos do Clube · Clube de Jazz do Café com Letras', description: 'Conheça as seis formas de apoiar o Clube de Jazz e o mural dos Amigos e patrocinadores.', image: '/assets/img/idv/arte-11.jpg' },
 ];
-function renderPage(p, schedule) {
+function renderPage(p, schedule, muralAno) {
   let body = read(`pages/${p.src}.html`);
   if (p.src === 'artistas') {
     const artistas = schedule.upcoming.filter((s) => !s.categories.includes('evento'));
@@ -522,13 +526,20 @@ function renderPage(p, schedule) {
     const rows = schedule.upcoming.filter((s) => s.escola).slice(0, 4);
     body = body.replace('<!--@escola-list-->', rows.map((s) => fill(T.escolaRow, { ddmm: ddmm(s), name: esc(escolaName(s)), when: esc(escolaWhen(s, true)) })).join('\n'));
   }
-  return layout({ body, nav: p.nav, headHtml: head({ title: p.title, description: p.description, path: p.path }) });
+  if (p.path === AMIGOS_PATH) {
+    body = body.replace('<!--@ano-->', String(muralAno))
+      .replace('<!--@mural-->', () => renderMural(mural.porAno.get(muralAno)));
+  }
+  return layout({ body, nav: p.nav, headHtml: head({
+    title: p.title, description: p.description, path: p.path,
+    image: p.image && SITE_URL + p.image,
+  }) });
 }
 
 const schedulePages = STATIC.filter(({ src }) => ['artistas', 'escola-do-jazz'].includes(src));
 
 function buildStatic() {
-  for (const p of STATIC.filter((page) => !schedulePages.includes(page))) {
+  for (const p of STATIC.filter((page) => !schedulePages.includes(page) && page.path !== AMIGOS_PATH)) {
     out(p.path, renderPage(p));
   }
   const notFound = layout({
@@ -589,6 +600,19 @@ function buildSchedule() {
     }
     if (variants.length > 1) manifest[path] = variants;
   }
+  const amigosPage = STATIC.find(({ path }) => path === AMIGOS_PATH);
+  const anoAtual = Math.max(mural.primeiroAno, Number(firstDay.slice(0, 4)));
+  const anos = new Set([mural.primeiroAno, anoAtual]);
+  for (const ano of mural.porAno.keys()) {
+    anos.add(ano);
+    anos.add(ano + 1);
+  }
+  manifest[AMIGOS_PATH] = [...anos].sort((a, b) => a - b).map((ano) => {
+    const html = renderPage(amigosPage, undefined, ano);
+    const asset = ano === anoAtual ? AMIGOS_PATH : `/_programacao/${createHash('sha256').update(html).digest('hex')}/`;
+    out(asset, html);
+    return [`${String(ano).padStart(4, '0')}-01-01`, null, asset];
+  });
   writeFileSync(join(ROOT, 'scripts', 'schedule-data.generated.mjs'), `export default ${JSON.stringify(manifest)};\n`);
 }
 
