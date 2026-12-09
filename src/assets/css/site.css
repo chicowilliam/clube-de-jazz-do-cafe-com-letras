@@ -938,15 +938,10 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .mural__rotulo { font: 900 var(--t-ui)/1.25 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--mostarda); }
 .mural__festivais > .mural__rotulo { color: var(--lilas); margin-bottom: var(--s4); }
 .mural__contagem { margin: var(--s1) 0 0; font-size: var(--t-meta); font-style: italic; }
-.mural__nomes { margin: 0; padding: 0; list-style: none; font-size: var(--t-meta); overflow-wrap: anywhere; }
-.mural__nomes--jam-session { font: 900 var(--t-4)/1.17 var(--f-display); text-transform: uppercase; }
-.mural__nomes--swing { font-size: clamp(18px, 2vw, 24px); font-style: italic; line-height: 1.4; }
-.mural__nomes--jam-session li, .mural__nomes--swing li { display: inline; }
-.mural__nomes--jam-session li:not(:last-child)::after, .mural__nomes--swing li:not(:last-child)::after {
-  content: " · "; color: var(--lilas); padding-inline: .22em;
-}
-.mural__nomes--groove { columns: 2; column-gap: var(--s3); }
-.mural__nomes--groove li { break-inside: avoid; }
+/* Todos os nomes no mesmo tamanho (o do Swing), qualquer que seja a cota */
+.mural__nomes { margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; font-size: clamp(18px, 2vw, 24px); font-style: italic; line-height: 1.4; }
+.mural__nomes li { display: inline; white-space: nowrap; }
+.mural__nomes li:not(:last-child)::after { content: " · "; color: var(--lilas); padding-inline: .22em; }
 .mural__acoes { margin-top: var(--s6); }
 .mural__acoes p { margin: 0; padding: var(--s1) var(--s2); color: var(--fundo); background: var(--mostarda); font-size: var(--t-meta); font-style: italic; }
 .amigos-cotas .cota__nome { font-size: var(--t-3); }
@@ -964,7 +959,6 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .mural__painel::before { transform: rotate(-1.1deg); }
   .mural__cota { grid-template-columns: 1fr 3fr; }
   .mural__festivais-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mural__nomes--groove { columns: 4; }
   .amigos-passos { grid-template-columns: 4fr 5fr; gap: var(--s8); }
 }
 @media (min-width: 900px) and (max-width: 1140px) {
