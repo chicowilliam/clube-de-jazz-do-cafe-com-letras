@@ -994,3 +994,8 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .deposito-forma { margin: var(--s5) 0 0; }
 .deposito-forma + .deposito-dados { margin-top: var(--s2); }
 .amigos-passos__lista p.deposito-conta + p { margin-top: var(--s3); }
+@media (min-width: 900px) {
+  /* Amigos do Clube: título no alto, alinhado ao início do texto da direita */
+  .amigos-abertura { align-items: start; }
+  .amigos-abertura .t-1 { margin-top: 0; }
+}
