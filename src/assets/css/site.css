@@ -983,3 +983,4 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .cota__itens { list-style: disc; margin: 0; padding-left: 1.2em; display: grid; gap: var(--s1); }
 .cota__itens li::marker { color: currentColor; }
 .cota > p:has(+ .cota__itens) { margin-bottom: calc(-1 * var(--s2)); }
+.cota__faixa { margin: var(--s3) 0 0; font: 900 var(--t-4)/1.1 var(--f-display); text-transform: uppercase; }
