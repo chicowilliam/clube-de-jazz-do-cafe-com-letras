@@ -976,7 +976,7 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .deposito-dados dt { font-size: var(--t-meta); color: var(--creme-2); }
 .deposito-dados dd { margin: 0; font-weight: 700; }
 .deposito-nota { grid-column: 1 / -1; margin: 0; font-size: var(--t-meta); color: var(--creme-2); }
-.amigos-abertura .amigos-acoes { gap: var(--s2); }
+.amigos-abertura .amigos-acoes { gap: var(--s2); margin: var(--s6) 0 var(--s6); }
 .amigos-abertura .amigos-acoes .btn { padding: 0 14px; }
 .amigos-como { margin: var(--s5) 0 var(--s2); }
 .amigos-passos__lista p.deposito-conta { margin-top: var(--s2); color: var(--creme); font-weight: 700; line-height: 1.6; }
