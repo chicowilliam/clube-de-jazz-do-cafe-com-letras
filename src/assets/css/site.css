@@ -999,3 +999,46 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .amigos-abertura { align-items: start; }
   .amigos-abertura .t-1 { margin-top: 0; }
 }
+
+/* Navegação interna de Amigos do Clube */
+html:has(.amigos-nav) {
+  --amigos-topo: calc(65px + env(safe-area-inset-top));
+  --amigos-recuo: calc(var(--amigos-topo) + 53px);
+  scroll-padding-top: var(--amigos-recuo);
+}
+.amigos-nav__marco { display: block; }
+.amigos-nav + .mural { padding-top: var(--secao); }
+.amigos-nav {
+  position: fixed; inset: var(--amigos-topo) 0 auto; z-index: 20;
+  background: var(--fundo); border-bottom: 1px solid var(--linha);
+}
+.amigos-nav__links {
+  display: flex; gap: var(--s4); overflow-x: auto; scrollbar-width: none;
+}
+.amigos-nav__links::-webkit-scrollbar { display: none; }
+.amigos-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  flex: none; white-space: nowrap; text-decoration: none;
+  font: 900 var(--t-ui)/1 var(--f-display); text-transform: uppercase;
+  color: var(--creme-2); border-bottom: 2px solid transparent;
+}
+.amigos-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--mostarda); }
+.amigos-nav a[aria-current] { border-bottom-color: var(--mostarda); }
+.amigos-abertura [aria-current] { box-shadow: 0 2px 0 var(--mostarda); }
+html[data-menu-aberto] .amigos-nav { visibility: hidden; }
+@media (width < 900px) {
+  html:has(.topo[data-topo="recolhido"]:not(:has(:focus-visible))) .amigos-nav {
+    transform: translateY(calc(-1 * var(--amigos-topo)));
+  }
+  .mural__nomes li { white-space: normal; }
+}
+@media (min-width: 900px) {
+  .amigos-nav__links { justify-content: center; }
+  html:has(.topo[data-topo="recolhido"]:not(:hover, :focus-within, :has(details[open], .nav [aria-expanded="true"]))) .amigos-nav {
+    transform: translateY(calc(-1 * var(--amigos-topo)));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.amigos-nav) { scroll-behavior: smooth; }
+  .amigos-nav { transition: transform var(--motion-normal) var(--ease); }
+}

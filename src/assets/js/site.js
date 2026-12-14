@@ -330,6 +330,101 @@
     window.addEventListener('hashchange', selectFromHash);
   }
 
+  function initAmigosNav() {
+    var nav = document.querySelector('.amigos-nav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var acoes = document.querySelector('[data-amigos-acoes]');
+    var marco = acoes.nextElementSibling;
+    var faixa = nav.querySelector('.amigos-nav__links');
+    var links = $$('a', faixa);
+    var botoes = $$('a', acoes).concat(links);
+    var secoes = links.map(function (link) { return document.getElementById(link.hash.slice(1)); })
+      .sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+    var observador, observadorNav, linha, topo, ativo, destino, timer;
+
+    function destaca(id) {
+      if (ativo === id) return;
+      ativo = id;
+      botoes.forEach(function (link) {
+        if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      var link = links.find(function (item) { return item.hash === '#' + id; });
+      if (!link || nav.hidden) return;
+      var faixaRect = faixa.getBoundingClientRect();
+      var item = link.getBoundingClientRect();
+      if (item.left < faixaRect.left || item.right > faixaRect.right) {
+        faixa.scrollLeft += item.left < faixaRect.left ? item.left - faixaRect.left : item.right - faixaRect.right;
+      }
+    }
+
+    function sincroniza() {
+      var atual = secoes.reduce(function (id, secao) {
+        return secao.getBoundingClientRect().top <= linha ? secao.id : id;
+      }, '');
+      if (!destino || destino === atual) {
+        if (destino) encerraNavegacao();
+        else destaca(atual);
+      }
+    }
+
+    function encerraNavegacao() {
+      clearTimeout(timer);
+      destino = null;
+      sincroniza();
+    }
+
+    function atualizaBarra() {
+      var ocultar = marco.getBoundingClientRect().top > topo;
+      if (!ocultar && nav.hidden) {
+        nav.hidden = false;
+        var id = ativo;
+        ativo = undefined;
+        destaca(id);
+      } else if (ocultar && !nav.contains(document.activeElement)) {
+        nav.hidden = true;
+      }
+    }
+
+    function observa() {
+      if (observador) observador.disconnect();
+      if (observadorNav) observadorNav.disconnect();
+      var raiz = document.documentElement;
+      linha = parseFloat(getComputedStyle(raiz).scrollPaddingTop) + 2;
+      var altura = raiz.clientHeight;
+      topo = document.querySelector('.topo').offsetHeight;
+
+      function observarAte(callback, limite) {
+        // A região inclui tudo acima da linha, inclusive saltos por âncora.
+        return new IntersectionObserver(callback, {
+          rootMargin: raiz.scrollHeight + 'px 0px -' + Math.max(0, altura - limite) + 'px',
+        });
+      }
+      observador = observarAte(sincroniza, linha);
+      secoes.forEach(function (secao) { observador.observe(secao); });
+      observadorNav = observarAte(atualizaBarra, topo);
+      observadorNav.observe(marco);
+      sincroniza();
+      atualizaBarra();
+    }
+
+    botoes.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        clearTimeout(timer);
+        destino = link.hash.slice(1);
+        destaca(destino);
+        timer = setTimeout(encerraNavegacao, 1200);
+      });
+    });
+    document.addEventListener('scrollend', function () { if (destino) encerraNavegacao(); });
+    nav.addEventListener('focusout', function (e) {
+      if (!nav.contains(e.relatedTarget) && marco.getBoundingClientRect().top > topo) nav.hidden = true;
+    });
+    window.addEventListener('resize', observa);
+    observa();
+  }
+
   /* 4. Formulários ------------------------------------------------------ */
   async function getTurnstileToken(form, sitekey, action) {
     var api = window.turnstile;
@@ -501,6 +596,7 @@
     abertura();
     filtro();
     initTabs();
+    initAmigosNav();
     initForms();
     initShare();
     initPending();
