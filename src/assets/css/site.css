@@ -969,3 +969,14 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .topo__chancela .chancela img { height: 18px; }
   .topo__chancela .chancela img.mip { height: 22px; }
 }
+
+/* Amigos do Clube: apoio por depósito direto */
+.deposito-dados { margin: var(--s5) 0 0; display: grid; gap: var(--s2); border-top: 1px solid var(--linha-forte); padding-top: var(--s4); }
+.deposito-dados > div { display: grid; grid-template-columns: 11em 1fr; gap: var(--s3); }
+.deposito-dados dt { font-size: var(--t-meta); color: var(--creme-2); }
+.deposito-dados dd { margin: 0; font-weight: 700; }
+.deposito-nota { grid-column: 1 / -1; margin: 0; font-size: var(--t-meta); color: var(--creme-2); }
+.amigos-abertura .amigos-acoes { gap: var(--s2); }
+.amigos-abertura .amigos-acoes .btn { padding: 0 14px; }
+.amigos-como { margin: var(--s5) 0 var(--s2); }
+.amigos-passos__lista p.deposito-conta { margin-top: var(--s2); color: var(--creme); font-weight: 700; line-height: 1.6; }
