@@ -990,3 +990,7 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .cotas--festivais .cota > p:last-child { align-self: end; }
   .cotas--festivais .cota__itens { align-content: start; }
 }
+.amigos-forma { margin: 0 0 var(--s2); }
+.deposito-forma { margin: var(--s5) 0 0; }
+.deposito-forma + .deposito-dados { margin-top: var(--s2); }
+.amigos-passos__lista p.deposito-conta + p { margin-top: var(--s3); }
