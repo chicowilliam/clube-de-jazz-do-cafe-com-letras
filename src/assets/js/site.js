@@ -19,19 +19,21 @@
     var desktop = window.matchMedia('(min-width: 900px)');
     var hover = window.matchMedia('(hover: hover)');
     var tolerancia = 8;
-    var referencia, anterior, quadro, repouso;
+    var referencia, anterior, quadro, repouso, fimAncora;
     var observador = hero && 'IntersectionObserver' in window ? new IntersectionObserver(rolar) : null;
 
     function posicao() { return Math.max(0, window.scrollY); }
     function dentroDoHero() { return hero && hero.getBoundingClientRect().bottom > 0; }
     function menuAberto() { return document.documentElement.hasAttribute('data-menu-aberto'); }
     function interagindo() {
-      if (desktop.matches) return topo.matches(':hover, :focus-within') ||
+      if (desktop.matches && !topo.classList.contains('topo--amigos')) return topo.matches(':hover, :focus-within') ||
         topo.querySelector('details[open], .nav [aria-expanded="true"]');
+      if (desktop.matches) return topo.matches(':hover') ||
+        topo.querySelector('.topo__in :focus, .amigos-nav :focus-visible, details[open], .nav [aria-expanded="true"]');
       return topo.querySelector(':focus-visible') || (hover.matches && topo.matches(':hover'));
     }
     function mostrar() {
-      clearTimeout(repouso);
+      if (!fimAncora) clearTimeout(repouso);
       if (topo.dataset.topo === 'recolhido') topo.dataset.topo = 'visivel';
       referencia = posicao();
     }
@@ -41,6 +43,11 @@
       var atual = posicao();
       var descendo = atual > anterior;
       anterior = atual;
+      if (fimAncora) {
+        clearTimeout(repouso);
+        repouso = setTimeout(encerrarAncora, 3500);
+        return;
+      }
       if (dentroDoHero()) {
         if (topo.dataset.topo !== 'hero') {
           clearTimeout(repouso);
@@ -65,6 +72,10 @@
           return;
         }
         referencia = Math.max(referencia, atual);
+        if (topo.classList.contains('topo--amigos')) {
+          clearTimeout(repouso);
+          repouso = setTimeout(mostrar, 3500);
+        }
       } else if (atual - referencia >= tolerancia) {
         topo.dataset.topo = 'recolhido';
         referencia = atual;
@@ -80,7 +91,13 @@
     function rolar() {
       if (!menuAberto() && quadro === undefined) quadro = requestAnimationFrame(atualizar);
     }
+    function encerrarAncora() {
+      var concluir = fimAncora;
+      fimAncora = null;
+      if (concluir) { mostrar(); concluir(); }
+    }
     function configurar() {
+      encerrarAncora();
       cancelAnimationFrame(quadro);
       quadro = undefined;
       clearTimeout(repouso);
@@ -98,6 +115,15 @@
     desktop.addEventListener('change', configurar);
     window.addEventListener('pageshow', function (e) { if (e.persisted) configurar(); });
     configurar();
+    return {
+      iniciarAncora: function (concluir) {
+        encerrarAncora();
+        mostrar();
+        fimAncora = concluir;
+        repouso = setTimeout(encerrarAncora, 3500);
+      },
+      encerrarAncora: encerrarAncora,
+    };
   }
 
   /* 1. Menu do celular ------------------------------------------------- */
@@ -330,27 +356,30 @@
     window.addEventListener('hashchange', selectFromHash);
   }
 
-  function initAmigosNav() {
+  function initAmigosNav(controleTopo) {
     var nav = document.querySelector('.amigos-nav');
-    if (!nav || !('IntersectionObserver' in window)) return;
+    if (!nav || !controleTopo || !('IntersectionObserver' in window)) return;
+    var cabecalho = document.querySelector('.topo');
+    var raiz = document.documentElement;
+    cabecalho.classList.add('topo--amigos');
+    cabecalho.append(nav);
+    nav.hidden = false;
     var acoes = document.querySelector('[data-amigos-acoes]');
     var marco = acoes.nextElementSibling;
     var faixa = nav.querySelector('.amigos-nav__links');
     var links = $$('a', faixa);
-    var botoes = $$('a', acoes).concat(links);
     var secoes = links.map(function (link) { return document.getElementById(link.hash.slice(1)); })
       .sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
-    var observador, observadorNav, linha, topo, ativo, destino, timer;
+    var observador, observadorNav, linha, topo, ativo, destino;
 
     function destaca(id) {
-      if (ativo === id) return;
       ativo = id;
-      botoes.forEach(function (link) {
+      links.forEach(function (link) {
         if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
       var link = links.find(function (item) { return item.hash === '#' + id; });
-      if (!link || nav.hidden) return;
+      if (!link || !nav.hasAttribute('data-disponivel')) return;
       var faixaRect = faixa.getBoundingClientRect();
       var item = link.getBoundingClientRect();
       if (item.left < faixaRect.left || item.right > faixaRect.right) {
@@ -359,40 +388,27 @@
     }
 
     function sincroniza() {
-      var atual = secoes.reduce(function (id, secao) {
+      if (destino) return;
+      destaca(secoes.reduce(function (id, secao) {
         return secao.getBoundingClientRect().top <= linha ? secao.id : id;
-      }, '');
-      if (!destino || destino === atual) {
-        if (destino) encerraNavegacao();
-        else destaca(atual);
-      }
-    }
-
-    function encerraNavegacao() {
-      clearTimeout(timer);
-      destino = null;
-      sincroniza();
+      }, ''));
     }
 
     function atualizaBarra() {
-      var ocultar = marco.getBoundingClientRect().top > topo;
-      if (!ocultar && nav.hidden) {
-        nav.hidden = false;
-        var id = ativo;
-        ativo = undefined;
-        destaca(id);
-      } else if (ocultar && !nav.contains(document.activeElement)) {
-        nav.hidden = true;
-      }
+      var disponivel = marco.getBoundingClientRect().top <= topo || nav.contains(document.activeElement);
+      nav.toggleAttribute('data-disponivel', disponivel);
+      if (disponivel) destaca(ativo);
     }
 
     function observa() {
       if (observador) observador.disconnect();
       if (observadorNav) observadorNav.disconnect();
-      var raiz = document.documentElement;
-      linha = parseFloat(getComputedStyle(raiz).scrollPaddingTop) + 2;
       var altura = raiz.clientHeight;
-      topo = document.querySelector('.topo').offsetHeight;
+      topo = cabecalho.offsetHeight;
+      var alturaNav = nav.offsetHeight;
+      cabecalho.style.setProperty('--amigos-nav-altura', alturaNav + 'px');
+      raiz.style.setProperty('--amigos-recuo', topo + alturaNav + 8 + 'px');
+      linha = topo + alturaNav + 10;
 
       function observarAte(callback, limite) {
         // A região inclui tudo acima da linha, inclusive saltos por âncora.
@@ -408,20 +424,31 @@
       atualizaBarra();
     }
 
-    botoes.forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        clearTimeout(timer);
-        destino = link.hash.slice(1);
-        destaca(destino);
-        timer = setTimeout(encerraNavegacao, 1200);
+    // As âncoras nativas mantêm o hash e o recuo, inclusive com movimento reduzido.
+    document.getElementById('site-page').addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var alvo = document.getElementById(link.hash.slice(1));
+      if (!alvo) return;
+      controleTopo.iniciarAncora(function () {
+        destino = null;
+        sincroniza();
       });
+      destino = alvo.id;
+      if (secoes.includes(alvo)) destaca(destino);
     });
-    document.addEventListener('scrollend', function () { if (destino) encerraNavegacao(); });
+    document.addEventListener('scrollend', controleTopo.encerrarAncora);
     nav.addEventListener('focusout', function (e) {
-      if (!nav.contains(e.relatedTarget) && marco.getBoundingClientRect().top > topo) nav.hidden = true;
+      if (!nav.contains(e.relatedTarget) && marco.getBoundingClientRect().top > topo) {
+        nav.removeAttribute('data-disponivel');
+      }
     });
     window.addEventListener('resize', observa);
+    if ('ResizeObserver' in window) {
+      var medidas = new ResizeObserver(observa);
+      medidas.observe(cabecalho);
+      medidas.observe(nav);
+    }
     observa();
   }
 
@@ -592,11 +619,11 @@
 
   function init() {
     menu();
-    topoInteligente();
+    var controleTopo = topoInteligente();
     abertura();
     filtro();
     initTabs();
-    initAmigosNav();
+    initAmigosNav(controleTopo);
     initForms();
     initShare();
     initPending();

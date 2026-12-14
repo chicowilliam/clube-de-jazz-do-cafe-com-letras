@@ -1002,14 +1002,12 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 
 /* Navegação interna de Amigos do Clube */
 html:has(.amigos-nav) {
-  --amigos-topo: calc(65px + env(safe-area-inset-top));
-  --amigos-recuo: calc(var(--amigos-topo) + 53px);
-  scroll-padding-top: var(--amigos-recuo);
+  scroll-padding-top: var(--amigos-recuo, 88px);
 }
 .amigos-nav__marco { display: block; }
 .amigos-nav + .mural { padding-top: var(--secao); }
 .amigos-nav {
-  position: fixed; inset: var(--amigos-topo) 0 auto; z-index: 20;
+  position: absolute; inset: 100% 0 auto;
   background: var(--fundo); border-bottom: 1px solid var(--linha);
 }
 .amigos-nav__links {
@@ -1024,21 +1022,23 @@ html:has(.amigos-nav) {
 }
 .amigos-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--mostarda); }
 .amigos-nav a[aria-current] { border-bottom-color: var(--mostarda); }
-.amigos-abertura [aria-current] { box-shadow: 0 2px 0 var(--mostarda); }
-html[data-menu-aberto] .amigos-nav { visibility: hidden; }
+.topo--amigos { padding-top: env(safe-area-inset-top); }
+html:has(.amigos-nav) .topo.topo--amigos[data-topo="recolhido"] {
+  transform: translateY(calc(-100% - var(--amigos-nav-altura, 0px)));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.amigos-nav:not([data-disponivel]), html[data-menu-aberto] .amigos-nav { visibility: hidden; }
 @media (width < 900px) {
-  html:has(.topo[data-topo="recolhido"]:not(:has(:focus-visible))) .amigos-nav {
-    transform: translateY(calc(-1 * var(--amigos-topo)));
-  }
   .mural__nomes li { white-space: normal; }
 }
 @media (min-width: 900px) {
   .amigos-nav__links { justify-content: center; }
-  html:has(.topo[data-topo="recolhido"]:not(:hover, :focus-within, :has(details[open], .nav [aria-expanded="true"]))) .amigos-nav {
-    transform: translateY(calc(-1 * var(--amigos-topo)));
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.amigos-nav) { scroll-behavior: smooth; }
-  .amigos-nav { transition: transform var(--motion-normal) var(--ease); }
+  html:has(.amigos-nav) .topo.topo--amigos[data-topo] {
+    transition: transform var(--motion-normal) var(--ease), opacity var(--motion-normal) var(--ease), visibility var(--motion-normal);
+  }
 }
