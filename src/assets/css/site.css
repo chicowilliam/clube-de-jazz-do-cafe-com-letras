@@ -980,3 +980,6 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .amigos-abertura .amigos-acoes .btn { padding: 0 14px; }
 .amigos-como { margin: var(--s5) 0 var(--s2); }
 .amigos-passos__lista p.deposito-conta { margin-top: var(--s2); color: var(--creme); font-weight: 700; line-height: 1.6; }
+.cota__itens { list-style: disc; margin: 0; padding-left: 1.2em; display: grid; gap: var(--s1); }
+.cota__itens li::marker { color: currentColor; }
+.cota > p:has(+ .cota__itens) { margin-bottom: calc(-1 * var(--s2)); }
