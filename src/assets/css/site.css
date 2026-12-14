@@ -984,3 +984,9 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 .cota__itens li::marker { color: currentColor; }
 .cota > p:has(+ .cota__itens) { margin-bottom: calc(-1 * var(--s2)); }
 .cota__faixa { margin: var(--s3) 0 0; font: 900 var(--t-4)/1.1 var(--f-display); text-transform: uppercase; }
+@media (min-width: 900px) {
+  /* Festivais: cada linha (título, datas, subtítulo, cotas, link) alinhada entre as três colunas */
+  .cotas--festivais .cota { display: grid; grid-row: span 9; grid-template-rows: subgrid; row-gap: var(--s3); }
+  .cotas--festivais .cota > p:last-child { align-self: end; }
+  .cotas--festivais .cota__itens { align-content: start; }
+}
