@@ -156,7 +156,7 @@ export const whatsapp = (site) => {
 </a>`;
 };
 
-export function rodape(site) {
+export function rodape(site, { analytics = false } = {}) {
   const fone = site.phone.replace('+55 ', '').replace(/^(\d{2}) /, '($1) ');
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.city}`)}`;
   return `<footer class="rodape">
@@ -212,6 +212,15 @@ export function rodape(site) {
         <a href="/">${LOGO.replace('<img ', '<img class="logo" loading="lazy" ')}</a>
         <p>Realização: Instituto Cidades Criativas</p>
         <p>Clube de Jazz do Café com Letras · Belo Horizonte</p>
+        ${analytics ? `<details data-analytics-preferences hidden>
+          <summary>Preferências de privacidade</summary>
+          <p>Permita métricas de visita e desempenho. Você pode revogar o consentimento aqui.</p>
+          <div class="acoes">
+            <button type="button" class="btn btn--pequeno" data-analytics-choice="allow">Permitir métricas</button>
+            <button type="button" class="btn btn--pequeno btn--linha" data-analytics-choice="deny">Desativar métricas</button>
+          </div>
+          <p role="status" data-analytics-status></p>
+        </details>` : ''}
       </div>
       ${chancela().replace(/<img /g, '<img loading="lazy" ')}
     </div>

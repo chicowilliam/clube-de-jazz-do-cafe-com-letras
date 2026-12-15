@@ -5,6 +5,8 @@
   const config = document.currentScript.dataset;
   const direct = config.provider === 'ga4';
   const tagId = config.tagId;
+  const preferenceKey = 'clube-analytics-consent';
+  const beaconUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
   const optOutKey = 'ga-disable-' + tagId;
   const tagOrigin = 'https://www.googletagmanager.com';
   const forms = new Set(['newsletter', 'festival', 'eventos', 'escola']);
@@ -45,15 +47,40 @@
   let consent = false;
   let initialized = false;
   let layer;
+  let beacon;
+  let pendingBeacon;
 
   function gtag() {
     layer.push(arguments);
   }
 
   function emit(name, parameters = {}) {
-    if (!consent) return;
+    if (!consent || !tagId) return;
     if (direct) gtag('event', name, parameters);
     else layer.push({ event: 'clube_' + name, ...parameters });
+  }
+
+  async function loadBeacon() {
+    if (!config.cloudflare || beacon || pendingBeacon || document.querySelector('script[data-cf-beacon]')) return;
+    const request = new AbortController();
+    pendingBeacon = request;
+    try {
+      const response = await fetch('/api/analytics', { signal: request.signal });
+      if (!response.ok || response.status === 204) return;
+      const { token } = await response.json();
+      if (!consent || request.signal.aborted || typeof token !== 'string' || !/^[\w-]+$/.test(token)) return;
+      if (document.querySelector('script[data-cf-beacon]')) return;
+      beacon = document.createElement('script');
+      beacon.type = 'module';
+      beacon.referrerPolicy = 'no-referrer';
+      beacon.src = beaconUrl;
+      beacon.dataset.cfBeacon = JSON.stringify({ token });
+      document.head.appendChild(beacon);
+    } catch {
+      // Métricas opcionais não interferem na navegação.
+    } finally {
+      if (pendingBeacon === request) pendingBeacon = null;
+    }
   }
 
   function setConsent(value) {
@@ -63,9 +90,15 @@
     consent = allowed;
     if (direct) window[optOutKey] = !allowed;
     if (!allowed) {
-      gtag('consent', 'update', denied);
+      pendingBeacon?.abort();
+      pendingBeacon = null;
+      if (initialized) gtag('consent', 'update', denied);
+      // Encerra o beacon com o documento, inclusive seus listeners internos.
+      if (beacon) location.reload();
       return;
     }
+    loadBeacon();
+    if (!tagId) return;
     if (initialized) {
       gtag('consent', 'update', granted);
       return;
@@ -91,6 +124,45 @@
     script.referrerPolicy = 'no-referrer';
     script.src = tagOrigin + (direct ? '/gtag/js?id=' : '/gtm.js?id=') + encodeURIComponent(tagId);
     document.head.appendChild(script);
+  }
+
+  function readPreference() {
+    try { return localStorage.getItem(preferenceKey); } catch { return null; }
+  }
+
+  function initPreferences() {
+    const panel = document.querySelector('[data-analytics-preferences]');
+    if (!panel) return;
+    const allow = panel.querySelector('[data-analytics-choice="allow"]');
+    const deny = panel.querySelector('[data-analytics-choice="deny"]');
+    const status = panel.querySelector('[data-analytics-status]');
+
+    function apply(preference) {
+      const gpc = navigator.globalPrivacyControl === true;
+      const allowed = !gpc && preference === 'allow';
+      allow.disabled = gpc;
+      status.textContent = gpc ? 'Métricas bloqueadas pelo Global Privacy Control.' :
+        allowed ? 'Métricas permitidas.' : 'Métricas desativadas.';
+      window.clubeAnalytics.setConsent(allowed);
+    }
+
+    function choose(preference) {
+      try { localStorage.setItem(preferenceKey, preference); } catch {
+        // O aceite continua válido apenas nesta página.
+      }
+      apply(preference);
+    }
+
+    allow.addEventListener('click', () => choose('allow'));
+    deny.addEventListener('click', () => choose('deny'));
+    window.addEventListener('storage', (event) => {
+      if (event.key === preferenceKey || event.key === null) apply(readPreference());
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) apply(readPreference());
+    });
+    panel.hidden = false;
+    apply(readPreference());
   }
 
   function trackClick(event) {
@@ -120,4 +192,5 @@
       if (forms.has(type)) emit('form_success', { form_type: type });
     },
   });
+  initPreferences();
 })();

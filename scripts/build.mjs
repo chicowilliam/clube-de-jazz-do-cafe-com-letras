@@ -10,7 +10,7 @@
  *
  * Variáveis de ambiente (opcionais, ver .env.example):
  *  SITE_URL                    URL pública do site (padrão: src/data/site.json)
- *  CF_WEB_ANALYTICS_TOKEN      token do Cloudflare Web Analytics (insere o beacon)
+ *  CF_WEB_ANALYTICS_TOKEN      token do Cloudflare Web Analytics (habilita o carregamento após aceite)
  *  BUILD_DATE                  AAAA-MM-DD para simular "hoje" (padrão: data atual em America/Sao_Paulo)
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
@@ -153,12 +153,9 @@ function head({ title, description, path, image, imageAlt = site.name, jsonld = 
   const img = absoluteUrl(image || '/assets/img/og-clube-de-jazz.jpg');
   const dimensions = image ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">';
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`).join('\n');
-  const beacon = CF_TOKEN
-    ? `<script defer referrerpolicy="no-referrer" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF_TOKEN })}'></script>`
-    : '<!-- Cloudflare Web Analytics: defina CF_WEB_ANALYTICS_TOKEN no build para ativar -->';
   const analyticsPage = path.startsWith('/shows/') ? '/shows/' : path;
-  const google = GA_ID || GTM_ID
-    ? `<script defer src="/assets/js/analytics.js" data-provider="${GA_ID ? 'ga4' : 'gtm'}" data-tag-id="${GA_ID || GTM_ID}" data-page="${analyticsPage}"></script>`
+  const analytics = GA_ID || GTM_ID || CF_TOKEN
+    ? `<script defer src="/assets/js/analytics.js" data-provider="${GA_ID ? 'ga4' : GTM_ID ? 'gtm' : ''}" data-tag-id="${GA_ID || GTM_ID}" data-page="${analyticsPage}"${CF_TOKEN ? ' data-cloudflare="true"' : ''}></script>`
     : '';
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -186,9 +183,8 @@ function head({ title, description, path, image, imageAlt = site.name, jsonld = 
 <link rel="preload" href="/assets/fonts/Anton-Latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Playfair-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-${google}
+${analytics}
 <script defer src="/assets/js/site.js"></script>
-${beacon}
 ${ld}`;
 }
 
@@ -281,7 +277,7 @@ ${C.topo(nav, { home })}
 <main id="conteudo" tabindex="-1">
 ${body}
 </main>
-${C.rodape(site)}
+${C.rodape(site, { analytics: Boolean(GA_ID || GTM_ID || CF_TOKEN) })}
 ${C.dock(dock)}
 ${C.whatsapp(site)}
 </div>
