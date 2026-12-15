@@ -1,9 +1,22 @@
 import { dateInSaoPaulo } from '../scripts/schedule-clock.mjs';
-import variantsByPath from '../scripts/schedule-data.generated.mjs';
+import variantsByPath, { legacyShowPaths } from '../scripts/schedule-data.generated.mjs';
 import { readStatistics } from './api/youtube.js';
 
 export async function serveSchedule({ request, env, next }, now = Date.now()) {
-  const { pathname } = new URL(request.url);
+  const url = new URL(request.url);
+  const { pathname } = url;
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const legacyShow = pathname === '/show/' || pathname === '/show';
+    const agenda = pathname === '/agenda/' || pathname === '/agenda';
+    const id = url.searchParams.get('id');
+    if (legacyShow || (agenda && (id !== null || pathname === '/agenda'))) {
+      const match = Object.hasOwn(legacyShowPaths, id) ? legacyShowPaths[id] : undefined;
+      if (legacyShow && id !== null && !match) return next();
+      url.pathname = match || '/agenda/';
+      url.searchParams.delete('id');
+      return Response.redirect(url, 301);
+    }
+  }
   if (pathname.startsWith('/_programacao/')) return new Response(null, { status: 404 });
 
   const variants = variantsByPath[pathname];
@@ -12,8 +25,8 @@ export async function serveSchedule({ request, env, next }, now = Date.now()) {
   const today = dateInSaoPaulo(now);
   const chosen = variants.findLast(([date, end]) => date < today || (date === today && (end === null || end <= now)));
   const variant = chosen ?? variants[0];
-  const url = new URL(variant[2], request.url);
-  const asset = await env.ASSETS.fetch(new Request(url, { method: request.method, redirect: 'manual' }));
+  const assetUrl = new URL(variant[2], request.url);
+  const asset = await env.ASSETS.fetch(new Request(assetUrl, { method: request.method, redirect: 'manual' }));
   const headers = new Headers(asset.headers);
   headers.set('Cache-Control', 'no-store');
   if (asset.status !== 200) {

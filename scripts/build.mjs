@@ -49,6 +49,7 @@ const AVISOS = (readJSON('data/shows.json').avisos || []).map((a, i) => {
 const showParts = readJSON('templates/show-parts.json');
 
 const SITE_URL = (process.env.SITE_URL || site.site_url_default).replace(/\/$/, '');
+const absoluteUrl = (value) => new URL(value, SITE_URL + '/').href;
 const CF_TOKEN = (process.env.CF_WEB_ANALYTICS_TOKEN || '').trim();
 const GA_ID = (process.env.GA4_MEASUREMENT_ID || '').trim();
 const GTM_ID = (process.env.GTM_CONTAINER_ID || '').trim();
@@ -148,8 +149,8 @@ function timesLong(s, hoje = false) {
 
 // ------------------------------------------------------------------ <head>
 function head({ title, description, path, image, imageAlt = site.name, jsonld = [], type = 'website' }) {
-  const url = SITE_URL + path;
-  const img = SITE_URL + (image || '/assets/img/og-clube-de-jazz.jpg');
+  const url = absoluteUrl(path);
+  const img = absoluteUrl(image || '/assets/img/og-clube-de-jazz.jpg');
   const dimensions = image ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">';
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`).join('\n');
   const beacon = CF_TOKEN
@@ -157,7 +158,7 @@ function head({ title, description, path, image, imageAlt = site.name, jsonld = 
     : '<!-- Cloudflare Web Analytics: defina CF_WEB_ANALYTICS_TOKEN no build para ativar -->';
   const analyticsPage = path.startsWith('/shows/') ? '/shows/' : path;
   const google = GA_ID || GTM_ID
-    ? `<script defer src="/assets/js/analytics.js" data-provider="${GA_ID ? 'ga4' : 'gtm'}" data-tag-id="${GA_ID || GTM_ID}" data-page="${analyticsPage}" data-pageviews="${!CF_TOKEN}"></script>`
+    ? `<script defer src="/assets/js/analytics.js" data-provider="${GA_ID ? 'ga4' : 'gtm'}" data-tag-id="${GA_ID || GTM_ID}" data-page="${analyticsPage}"></script>`
     : '';
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -206,7 +207,14 @@ const VENUE = {
   '@type': 'MusicVenue',
   '@id': `${SITE_URL}/#venue`,
   ...IDENTITY,
-  image: SITE_URL + '/assets/img/fotos/hero-clube.jpg',
+  description: 'Casa de jazz ao vivo e música instrumental na Savassi, em Belo Horizonte.',
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.city}`)}`,
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: site.opening.days.map((day) => 'https://schema.org/' + day),
+    opens: site.opening.time,
+  },
+  image: absoluteUrl('/assets/img/fotos/hero-clube.jpg'),
 };
 const ORGANIZATION = {
   '@type': 'Organization',
@@ -222,6 +230,7 @@ const WEBSITE = {
   url: SITE_URL + '/',
   inLanguage: site.locale.replace('_', '-'),
   publisher: { '@id': ORGANIZATION['@id'] },
+  about: { '@id': VENUE['@id'] },
 };
 function eventLD(s, upcoming) {
   const url = SITE_URL + showUrl(s);
@@ -233,11 +242,18 @@ function eventLD(s, upcoming) {
     ...(upcoming && { eventStatus: 'https://schema.org/EventScheduled' }),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: VENUE,
-    image: SITE_URL + s.image,
+    image: absoluteUrl(s.image),
     description: s.description[0],
     url,
     ...(names.length && { performer: names.map((name) => ({ '@type': 'Person', name })) }),
-    ...(upcoming && isSympla(s) && { offers: { '@type': 'Offer', url: s.tickets_url } }),
+    ...(s.prices.some(({ label, value }) => label === 'Entrada' && /^gratuita\b/i.test(value)) && { isAccessibleForFree: true }),
+    ...(upcoming && isSympla(s) && { offers: {
+      '@type': 'Offer',
+      url: s.tickets_url,
+      priceCurrency: 'BRL',
+      ...(s.availability === 'esgotado' && { availability: 'https://schema.org/SoldOut' }),
+      ...(s.availability === 'ultimos' && { availability: 'https://schema.org/InStock' }),
+    } }),
   };
 }
 
@@ -388,7 +404,7 @@ function renderAgenda(schedule) {
     headHtml: head({
       title: 'Agenda de shows · Clube de Jazz do Café com Letras',
       description: 'Próximos shows de jazz e música instrumental no Clube de Jazz do Café com Letras, na Savassi, em Belo Horizonte.',
-      path: '/agenda/', jsonld: [{ '@type': 'ItemList', itemListElement: upcoming.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE_URL + showUrl(s) })) }],
+      path: '/agenda/', jsonld: [{ '@type': 'ItemList', itemListElement: upcoming.filter((s) => !s.categories.includes('evento')).map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(showUrl(s)) })) }],
     }),
   });
 }
@@ -440,7 +456,7 @@ function renderShow(s, schedule) {
     headHtml: head({
       title: `${s.title} · ${dayLabel(s)}/${s.date.slice(0, 4)} · Clube de Jazz`,
       description: desc.length > 155 ? desc.slice(0, 152).replace(/\s+\S*$/, '') + '…' : desc,
-      path: showUrl(s), image: s.image, imageAlt: s.title, type: 'article', jsonld: [eventLD(s, !view.passado), showBreadcrumb(s)],
+      path: showUrl(s), image: s.image, imageAlt: s.title, type: 'article', jsonld: [...(s.categories.includes('evento') ? [] : [eventLD(s, !view.passado)]), showBreadcrumb(s)],
     }),
   });
 }
@@ -498,17 +514,17 @@ function renderResidentBand(band, schedule) {
     </section>` : '');
   return layout({
     body, nav: 'artistas', dock: null,
-    headHtml: head({ title: `${band.name} · Clube de Jazz do Café com Letras`, description: band.summary, path: band.path, image: SITE_URL + band.image, imageAlt: band.name }),
+    headHtml: head({ title: `${band.name} · Clube de Jazz do Café com Letras`, description: band.summary, path: band.path, image: band.image, imageAlt: band.name }),
   });
 }
 
 // --- Páginas estáticas
 const STATIC = [
   { src: 'artistas', path: '/artistas/', nav: 'artistas', title: 'Quem toca no Clube · Clube de Jazz do Café com Letras', description: 'Artistas e bandas da programação do Clube de Jazz do Café com Letras.' },
-  { src: 'visite', path: '/visite/', nav: 'visite', title: 'Visite o Clube · Clube de Jazz do Café com Letras', description: 'Endereço, horários, cardápio e informações sobre ingressos no Clube de Jazz do Café com Letras.' },
+  { src: 'visite', path: '/visite/', nav: 'visite', title: 'Visite o Clube · Jazz ao vivo na Savassi, BH', description: 'Veja como chegar ao Clube de Jazz do Café com Letras, na Savassi, em Belo Horizonte. Consulte horários, ingressos e cardápio.' },
   { src: 'ao-vivo', path: '/ao-vivo/', nav: 'aovivo', title: 'Ao vivo no Clube · Clube de Jazz do Café com Letras', description: 'Shows do Clube de Jazz transmitidos ao vivo no YouTube: discos na íntegra, música de Minas, Big Band do Clube e mais.' },
   { src: 'escola-do-jazz', path: '/escola-do-jazz/', nav: 'escola', title: 'A Escola do Jazz · Clube de Jazz do Café com Letras', description: 'Apresentações de escolas de música, masterclasses e ensaios abertos e gratuitos no Clube de Jazz do Café com Letras.' },
-  { src: 'festivais', path: '/festivais/', nav: 'festivais', title: 'Festivais · Clube de Jazz do Café com Letras', description: 'Só Bigs, Festival de Big Bands (14 a 16/5/2027), e Piano Duo, Festival de Duos de Pianos (13 a 17/7/2027), no Clube de Jazz.' },
+  { src: 'festivais', path: '/festivais/', nav: 'festivais', title: 'Festivais · Clube de Jazz do Café com Letras', description: 'Festivais de jazz e música instrumental em Belo Horizonte. Só Bigs de 14 a 16 de maio e Piano Duo de 13 a 17 de julho de 2027.' },
   { src: 'eventos', path: '/eventos/', nav: 'eventos', title: 'Eventos e empresas · Clube de Jazz do Café com Letras', description: 'Eventos corporativos com música ao vivo para até 97 pessoas no Clube de Jazz do Café com Letras, na Savassi.' },
   { src: 'cardapio', path: '/cardapio/', nav: 'cardapio', title: 'Cardápio · Clube de Jazz do Café com Letras', description: 'Tira-gostos e porções, pratos, sobremesas, coquetéis autorais, vinhos e cervejas do Clube de Jazz do Café com Letras.' },
   { src: 'o-clube', path: '/o-clube/', nav: 'clube', title: 'O Clube · Clube de Jazz do Café com Letras', description: 'Jazz de perto, no coração da Savassi. O Clube de Jazz do Café com Letras, o palco e as bandas residentes.' },
@@ -532,7 +548,7 @@ function renderPage(p, schedule, muralAno) {
   }
   return layout({ body, nav: p.nav, headHtml: head({
     title: p.title, description: p.description, path: p.path,
-    image: p.image && SITE_URL + p.image,
+    image: p.image,
   }) });
 }
 
@@ -613,17 +629,28 @@ function buildSchedule() {
     out(asset, html);
     return [`${String(ano).padStart(4, '0')}-01-01`, null, asset];
   });
-  writeFileSync(join(ROOT, 'scripts', 'schedule-data.generated.mjs'), `export default ${JSON.stringify(manifest)};\n`);
+  const legacyShowPaths = {};
+  for (const [record, path] of [...SHOWS.map((show) => [show, showUrl(show)]), ...AVISOS.map((notice) => [notice, '/agenda/'])]) {
+    if (!record.source_url) continue;
+    const source = new URL(record.source_url);
+    const id = source.searchParams.get('id');
+    const domain = new URL(site.site_url_default).hostname;
+    if (![domain, 'www.' + domain].includes(source.hostname) || !/^\/show\/?$/.test(source.pathname) || !/^\d+$/.test(id)) continue;
+    if (legacyShowPaths[id] && legacyShowPaths[id] !== path) throw new Error(`ID legado ambíguo: ${id}`);
+    legacyShowPaths[id] = path;
+  }
+  writeFileSync(join(ROOT, 'scripts', 'schedule-data.generated.mjs'),
+    `export default ${JSON.stringify(manifest)};\nexport const legacyShowPaths = ${JSON.stringify(legacyShowPaths)};\n`);
 }
 
 // --- sitemap e robots
 function buildSeoFiles() {
   const paths = ['/', '/agenda/', ...STATIC.map((p) => p.path), ...RESIDENT_BANDS.map((band) => band.path), ...SHOWS.map(showUrl)];
-  const urlNodes = paths.map((path) => `  <url><loc>${esc(SITE_URL + path)}</loc></url>`);
+  const urlNodes = [...new Set(paths)].map((path) => `  <url><loc>${esc(absoluteUrl(path))}</loc></url>`);
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join('\n')}\n</urlset>\n`;
   out('sitemap.xml', xml);
-  out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /404.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_programacao/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 }
 
 // ------------------------------------------------------------------ execução

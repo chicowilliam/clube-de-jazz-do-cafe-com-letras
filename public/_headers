@@ -15,3 +15,4 @@
 
 /shows/*/evento.ics
   Content-Type: text/calendar; charset=utf-8
+  X-Robots-Tag: noindex

@@ -11,11 +11,21 @@
     "country": "BR"
   },
   "phone": "+55 31 98424-4285",
-  "email": "contato@clubedejazzdocafe.com",
+  "email": "info@cidadescriativas.org.br",
   "social": {
     "instagram": "https://www.instagram.com/clubedejazzdocafe/",
     "youtube": "https://www.youtube.com/channel/UCuiCi2BOYnrZ3ITCsRHIjtg",
     "facebook": "https://facebook.com/clubedejazzdocafe"
   },
-  "timezone_offset": "-03:00"
+  "timezone_offset": "-03:00",
+  "opening": {
+    "days": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "time": "19:00"
+  }
 }

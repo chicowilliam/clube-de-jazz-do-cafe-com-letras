@@ -12,11 +12,34 @@
     ['instagram.com', 'instagram'], ['facebook.com', 'facebook'],
     ['youtube.com', 'youtube'], ['youtu.be', 'youtube'],
   ]);
-  const page = {
-    page_location: location.origin + config.page,
-    page_referrer: location.origin + '/',
-    page_title: 'Clube de Jazz do Café com Letras',
-  };
+  const aiDomains = new Map([
+    ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+    ['perplexity.ai', 'perplexity'], ['copilot.microsoft.com', 'copilot'],
+    ['gemini.google.com', 'gemini'], ['claude.ai', 'claude'],
+  ]);
+
+  function pageContext() {
+    const landing = new URL(location.href);
+    const measured = new URL(config.page, landing.origin);
+    const source = landing.searchParams.get('utm_source')?.toLowerCase();
+    const taggedAI = aiDomains.get(source);
+    if (taggedAI) {
+      measured.searchParams.set('utm_source', source);
+      const medium = landing.searchParams.get('utm_medium');
+      if (medium === 'referral' || medium === 'organic') measured.searchParams.set('utm_medium', medium);
+    }
+
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const host = referrer?.hostname.replace(/^www\./, '');
+    const external = /^https?:$/.test(referrer?.protocol || '') && host !== landing.hostname.replace(/^www\./, '');
+    const aiSource = taggedAI || (external ? aiDomains.get(host) : undefined);
+    return {
+      page_location: measured.href,
+      page_referrer: external ? referrer.origin + '/' : '',
+      page_title: 'Clube de Jazz do Café com Letras',
+      ...(aiSource && { ai_source: aiSource }),
+    };
+  }
   const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   const granted = { ...denied, analytics_storage: 'granted' };
   let consent = false;
@@ -52,6 +75,7 @@
     layer = window.dataLayer = window.dataLayer || [];
     gtag('consent', 'default', denied);
     gtag('consent', 'update', granted);
+    const page = pageContext();
     const options = { ...page, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false };
     if (direct) {
       gtag('js', new Date());
@@ -60,7 +84,7 @@
       layer.push(page);
       layer.push({ event: 'gtm.js', 'gtm.start': Date.now() });
     }
-    if (config.pageviews === 'true') emit('page_view', page);
+    emit('page_view', page);
 
     const script = document.createElement('script');
     script.async = true;

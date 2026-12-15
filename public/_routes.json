@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/agenda/", "/artistas/", "/escola-do-jazz/", "/amigos-do-clube/", "/shows/*", "/_programacao/*", "/api/*"],
+  "include": ["/", "/agenda", "/agenda/", "/show", "/show/", "/artistas/", "/escola-do-jazz/", "/amigos-do-clube/", "/shows/*", "/_programacao/*", "/api/*"],
   "exclude": []
 }

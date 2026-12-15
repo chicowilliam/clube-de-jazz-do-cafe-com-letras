@@ -17,7 +17,7 @@ test('o mesmo deploy atualiza a programação no horário de Belo Horizonte', as
   const source = join(dir, 'src', 'data', 'shows.json');
   const [sample] = JSON.parse(readFileSync(source, 'utf8')).shows;
   const show = (id, slug, date, weekday, times) => ({
-    ...sample, id, slug, date, weekday, title: slug, times, availability: '',
+    ...sample, id, slug, date, weekday, title: slug, times, source_url: 'https://clubedejazzdocafe.com/show/?id=' + id, availability: '',
   });
   const at = (value) => [{ label: 'Primeiro set', value }];
   writeFileSync(source, JSON.stringify({ shows: [
@@ -48,6 +48,23 @@ test('o mesmo deploy atualiza a programação no horário de Belo Horizonte', as
         return new Response(asset.method === 'HEAD' ? null : body, { headers: { 'Content-Security-Policy': "default-src 'self'" } });
       } } },
     }, Date.parse(time));
+  }
+  const instant = '2026-11-27T03:00:00Z';
+  const legacy = await get('/show/?id=1&utm_source=chatgpt.com', instant);
+  assert.equal(legacy.status, 301);
+  assert.equal(legacy.headers.get('location'), 'https://clubedejazzdocafe.com/shows/quinta-noite/?utm_source=chatgpt.com');
+  const agendaLegada = await get('/agenda/?id=468', instant, 'HEAD');
+  assert.equal(agendaLegada.status, 301);
+  assert.equal(agendaLegada.headers.get('location'), 'https://clubedejazzdocafe.com/agenda/');
+  assert.equal((await get('/show/?id=999', instant)).headers.get('location'), null);
+  assert.equal((await get('/agenda/?utm_source=chatgpt.com', instant)).status, 200);
+
+  for (const path of ['amigos-do-clube', 'artistas/big-band-do-clube']) {
+    const html = readFileSync(join(dir, 'dist', path, 'index.html'), 'utf8');
+    const image = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]);
+    assert.equal(image.origin, 'https://clubedejazzdocafe.com');
+    assert.match(image.pathname, /^\/static\/img\//);
+    assert.ok(readFileSync(join(dir, 'dist', image.pathname)).length);
   }
   const home = async (time) => (await get('/', time)).text();
   function assertHighlight(html, slug, today) {
