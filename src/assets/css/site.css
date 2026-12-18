@@ -1043,3 +1043,7 @@ html:has(.amigos-nav) .topo.topo--amigos[data-topo="recolhido"] {
     transition: transform var(--motion-normal) var(--ease), opacity var(--motion-normal) var(--ease), visibility var(--motion-normal);
   }
 }
+
+.amigos-passos__lista ul.deposito-lista { margin: var(--s2) 0 0; padding-left: 1.2em; list-style: disc; }
+.amigos-passos__lista ul.deposito-lista li { counter-increment: none; margin: 0.15em 0; padding: 0; border: 0; display: list-item; font-size: var(--t-meta); color: var(--creme-2); }
+.amigos-passos__lista ul.deposito-lista li::before { content: none; }
