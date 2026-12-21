@@ -65,8 +65,13 @@
   --motion-normal: 180ms;
   --motion-moderado: 220ms;
   --motion-foto: 460ms;
+  --motion-menu: 400ms;
+  --motion-pagina: 360ms;
+  --motion-topo: 260ms;
+  --motion-secao: 280ms;
+  --ease-menu: cubic-bezier(.22, 1, .36, 1);
+  --ease-pagina: cubic-bezier(.4, 0, .2, 1);
   --motion-passo: 6px;
-  --motion-pagina: 16px;
 }
 @media (min-width: 600px) { :root { --margem: 32px; --secao: calc(var(--s8) + var(--s2)); } }
 @media (min-width: 1200px) { :root { --margem: 48px; --secao: calc(var(--s8) + var(--s5)); } }
@@ -175,7 +180,7 @@ button { font: inherit; color: inherit; }
   transition: background-color var(--motion-rapido) var(--ease), border-color var(--motion-rapido) var(--ease), color var(--motion-rapido) var(--ease), transform var(--motion-rapido) var(--ease);
 }
 .btn:hover { background: var(--mostarda-2); border-color: var(--mostarda-2); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: translateY(1px) scale(.98); }
 .btn--linha { background: transparent; color: var(--creme); border-color: var(--linha-forte); }
 .btn--linha:hover { background: transparent; border-color: var(--creme); color: var(--creme); }
 .btn--escuro { background: var(--fundo); border-color: var(--fundo); color: var(--creme); }
@@ -196,6 +201,7 @@ button { font: inherit; color: inherit; }
   font: 900 var(--t-ui)/1 var(--f-display); text-transform: uppercase; letter-spacing: .04em;
   text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;
   text-decoration-color: var(--mostarda);
+  transition: color var(--motion-rapido) var(--ease), text-decoration-color var(--motion-rapido) var(--ease);
 }
 .link-forte:hover { color: var(--mostarda); }
 .secao--mostarda .link-forte, .secao--lilas .link-forte { text-decoration-color: var(--fundo); }
@@ -224,6 +230,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
   font: 900 var(--t-ui)/1 var(--f-display); text-transform: uppercase; letter-spacing: .04em;
   text-decoration: none; color: var(--creme);
+  transition: color var(--motion-rapido) var(--ease), box-shadow var(--motion-normal) var(--ease);
 }
 .nav a:hover { color: var(--mostarda); }
 .nav a[aria-current="page"] { color: var(--mostarda); box-shadow: inset 0 -2px 0 var(--mostarda); }
@@ -240,11 +247,13 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .topo[data-topo="recolhido"]:not(:hover, :focus-within, :has(details[open], .nav [aria-expanded="true"])) {
     transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .topo:is([data-topo="visivel"], [data-topo="recolhido"]):not([data-topo-trocando]) {
-    transition: transform var(--motion-normal) var(--ease);
+    transition: transform var(--motion-topo) var(--ease), opacity var(--motion-topo) var(--ease);
   }
 }
 
@@ -270,13 +279,11 @@ button { font: inherit; color: inherit; }
   position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
   background: var(--fundo); color: var(--creme);
   padding: env(safe-area-inset-top) var(--margem) calc(var(--s4) + env(safe-area-inset-bottom));
-  transition: opacity var(--motion-normal) var(--ease), display var(--motion-normal);
-  transition-behavior: allow-discrete;
+  visibility: hidden; pointer-events: none; opacity: .85; transform: translateX(100%);
+  transition: transform var(--motion-menu) var(--ease-menu), opacity var(--motion-menu) var(--ease-menu),
+    visibility var(--motion-menu);
 }
-.folha[hidden] { opacity: 0; pointer-events: none; }
-@starting-style {
-  .folha:not([hidden]) { opacity: 0; }
-}
+.folha[data-aberto] { visibility: visible; pointer-events: auto; opacity: 1; transform: translateX(0); }
 .folha nav a { transition: color var(--motion-rapido) var(--ease); }
 .folha nav a:is(:hover, :focus-visible) { color: var(--mostarda); }
 .folha__conteudo { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -639,6 +646,7 @@ html:has(.cardapio__nav[data-ativa]) {
 .indice .link {
   flex: none; color: var(--creme); font-weight: 600; white-space: nowrap;
   line-height: 1.35; text-decoration: none; border-bottom: 2px solid transparent;
+  transition: color var(--motion-rapido) var(--ease), border-color var(--motion-normal) var(--ease);
 }
 .indice .link:is(:hover, :focus-visible, [aria-current]) { color: var(--mostarda); }
 .indice .link[aria-current] { border-bottom-color: var(--mostarda); }
@@ -721,7 +729,7 @@ html:has(.cardapio__nav[data-ativa]) {
 
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
 }
 
 /* Chancela da Home: no cabeçalho em telas largas, abaixo da abertura nas demais */
@@ -844,19 +852,16 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
     width: 44px; height: 44px; padding: 0;
     border: 0; background: none; color: var(--creme); cursor: pointer;
   }
-  .menu-icone path { transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
+  .menu-icone path { transition: transform var(--motion-normal) var(--ease-menu), opacity var(--motion-normal) var(--ease-menu); }
   .menu-icone path:first-child { transform-origin: 13px 7px; }
   .menu-icone path:last-child { transform-origin: 13px 19px; }
-  .folha:not([hidden]) .menu-icone path:first-child { transform: translateY(6px) rotate(45deg); }
-  .folha:not([hidden]) .menu-icone path:nth-child(2) { opacity: 0; }
-  .folha:not([hidden]) .menu-icone path:last-child { transform: translateY(-6px) rotate(-45deg); }
-  @starting-style {
-    .folha:not([hidden]) .menu-icone path:is(:first-child, :nth-child(2), :last-child) { transform: none; opacity: 1; }
-  }
+  :is(.folha[data-aberto], [data-menu-abrir][aria-expanded="true"]) .menu-icone path:first-child { transform: translateY(6px) rotate(45deg); }
+  :is(.folha[data-aberto], [data-menu-abrir][aria-expanded="true"]) .menu-icone path:nth-child(2) { opacity: 0; }
+  :is(.folha[data-aberto], [data-menu-abrir][aria-expanded="true"]) .menu-icone path:last-child { transform: translateY(-6px) rotate(-45deg); }
   html[data-menu-aberto] { overflow: hidden; }
   html[data-menu-aberto] body { position: fixed; inset: var(--menu-scroll) 0 auto; }
   html[data-menu-aberto] :is(.wa, .dock) { visibility: hidden; }
-  .topo[data-topo="recolhido"]:not(:has(:focus-visible)) { transform: translateY(-100%); }
+  .topo[data-topo="recolhido"]:not(:has(:focus-visible)) { transform: translateY(-100%); opacity: 0; pointer-events: none; }
   .abertura {
     min-height: 100svh;
     justify-content: center;
@@ -894,24 +899,32 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition { background: var(--fundo); }
-  ::view-transition-group(root) { animation-duration: var(--motion-moderado); }
-  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(root) { animation-duration: var(--motion-pagina); animation-timing-function: var(--ease-pagina); }
+  ::view-transition-image-pair(root) { isolation: isolate; background: var(--fundo); }
+  ::view-transition-old(root) { animation: pagina-sai var(--motion-pagina) var(--ease-pagina) both; mix-blend-mode: normal; }
   ::view-transition-new(root) {
-    animation: pagina-entra var(--motion-moderado) var(--ease) both;
+    animation: pagina-entra var(--motion-pagina) var(--ease-pagina) both;
     mix-blend-mode: normal;
   }
-  .cardapio-painel[data-animando]:not([hidden]) {
-    animation: painel-entra var(--motion-normal) var(--ease) both;
+  .cardapio-painel[data-animando]:not([hidden]), .gig[data-entrada]:not([hidden]) {
+    animation: painel-entra var(--motion-moderado) var(--ease) both;
   }
-  .faq details::details-content {
-    opacity: 0;
-    transition: opacity var(--motion-normal) var(--ease), content-visibility var(--motion-normal);
-    transition-behavior: allow-discrete;
+  [data-secao-entrada] { animation: painel-entra var(--motion-secao) var(--ease) both; }
+  @supports selector(details::details-content) {
+    details::details-content {
+      opacity: 0;
+      transition: opacity var(--motion-normal) var(--ease), content-visibility var(--motion-normal);
+      transition-behavior: allow-discrete;
+    }
+    details[open]::details-content { opacity: 1; }
   }
-  .faq details[open]::details-content { opacity: 1; }
+  @supports not selector(details::details-content) {
+    details[open] > :not(summary) { animation: painel-entra var(--motion-normal) var(--ease) both; }
+  }
 }
-@keyframes pagina-entra { from { opacity: 0; transform: translateX(var(--motion-pagina)); } }
-@keyframes painel-entra { from { opacity: .65; transform: translateY(var(--motion-passo)); } }
+@keyframes pagina-entra { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes pagina-sai { to { opacity: .85; } }
+@keyframes painel-entra { from { opacity: .88; transform: translateY(var(--motion-passo)); } to { opacity: 1; transform: none; } }
 
 /* Amigos do Clube */
 .amigos-abertura, .amigos-passos { display: grid; gap: var(--s6); }
@@ -1020,6 +1033,7 @@ html:has(.amigos-nav) {
   flex: none; white-space: nowrap; text-decoration: none;
   font: 900 var(--t-ui)/1 var(--f-display); text-transform: uppercase;
   color: var(--creme-2); border-bottom: 2px solid transparent;
+  transition: color var(--motion-rapido) var(--ease), border-color var(--motion-normal) var(--ease);
 }
 .amigos-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--mostarda); }
 .amigos-nav a[aria-current] { border-bottom-color: var(--mostarda); }
@@ -1039,8 +1053,9 @@ html:has(.amigos-nav) .topo.topo--amigos[data-topo="recolhido"] {
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.amigos-nav) { scroll-behavior: smooth; }
+  .amigos-nav__links, .indice { scroll-behavior: smooth; }
   html:has(.amigos-nav) .topo.topo--amigos[data-topo] {
-    transition: transform var(--motion-normal) var(--ease), opacity var(--motion-normal) var(--ease), visibility var(--motion-normal);
+    transition: transform var(--motion-topo) var(--ease), opacity var(--motion-topo) var(--ease), visibility var(--motion-topo);
   }
 }
 
