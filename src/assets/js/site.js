@@ -617,6 +617,23 @@
     }
   }
 
+  function initArchiveShows() {
+    var archive = document.querySelector('[data-arquivo-shows]');
+    if (!archive) return;
+    var rows = $$('.gig', archive.querySelector('[data-arquivo-lista]'));
+    var more = archive.querySelector('[data-arquivo-mais]');
+    var visible = 6;
+    rows.forEach(function (row, i) { row.hidden = i >= visible; });
+    more.hidden = visible >= rows.length;
+    more.addEventListener('click', function () {
+      var first = rows[visible];
+      visible += 6;
+      rows.forEach(function (row, i) { row.hidden = i >= visible; });
+      more.hidden = visible >= rows.length;
+      if (first) first.querySelector('.gig__nome a')?.focus();
+    });
+  }
+
   function init() {
     menu();
     var controleTopo = topoInteligente();
@@ -628,6 +645,7 @@
     initShare();
     initPending();
     initArchiveVideos();
+    initArchiveShows();
   }
   function redirectLegacySupport() {
     var hash = location.hash;

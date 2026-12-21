@@ -387,12 +387,19 @@ function renderAgenda(schedule) {
     <h2 class="mes" id="mes-${key}">${MESES[list[0].mes - 1]} ${key.slice(0, 4)}</h2>
     ${C.setlist(list)}
   </section>`).join('\n');
-  const recent = SHOWS.filter((s) => !upcomingSlugs.has(s.slug)).slice(-6).reverse();
+  const archive = SHOWS.filter((s) => !upcomingSlugs.has(s.slug)).reverse();
+  const recent = archive.slice(0, 6);
+  const older = archive.slice(6);
   body = body.replace('<!--@agenda-contagem-->', `${upcoming.length} ${upcoming.length === 1 ? 'show' : 'shows'}`)
     .replace('<!--@agenda-->', groups)
     .replace('<!--@agenda-passados-->', `<section class="secao secao--neutra" id="agenda-passados" aria-labelledby="agenda-passados-titulo"><div class="wrap">
       <div class="cabeca"><h2 class="t-2" id="agenda-passados-titulo">Arquivo de shows passados</h2></div>
       ${recent.length ? C.setlist(recent.map((s) => showView(s, schedule))) : '<p class="meta">Nenhum show anterior disponível.</p>'}
+      ${older.length ? `<details class="secao-link" data-arquivo-shows>
+        <summary class="btn btn--linha">Ver todos os shows anteriores</summary>
+        <div class="secao-link" data-arquivo-lista>${C.setlist(older.map((s) => showView(s, schedule)))}</div>
+        <button type="button" class="btn btn--linha secao-link" data-arquivo-mais hidden>Carregar mais shows anteriores</button>
+      </details>` : ''}
       <p class="secao-link"><a class="link-forte" href="/ao-vivo/">Perdeu algum? Assista no Ao vivo →</a></p>
     </div></section>`);
   return layout({

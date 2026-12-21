@@ -108,6 +108,13 @@ test('o mesmo deploy atualiza a programação no horário de Belo Horizonte', as
   assert.equal((upcoming.match(/class="gig__nome"/g) ?? []).length, 14);
   assert.match(upcoming, /futuro-9/);
   assert.match(archive, /quinta-noite[\s\S]+Encerrado/);
+  const fullArchive = (await (await get('/agenda/', '2027-04-01T03:00:00Z')).text()).split('id="agenda-passados"')[1];
+  const [initialArchive, expandable] = fullArchive.split('data-arquivo-shows');
+  assert.equal((initialArchive.match(/class="gig__nome"/g) ?? []).length, 6);
+  assert.equal((expandable.match(/class="gig__nome"/g) ?? []).length, 9);
+  assert.match(expandable, /Ver todos os shows anteriores/);
+  assert.ok(expandable.indexOf('futuro-2') < expandable.indexOf('quinta-noite'));
+
   const past = await get('/shows/quinta-noite/', '2026-11-27T03:00:00Z');
   assert.match(await past.text(), /Show encerrado/);
   const head = await get('/', '2026-11-28T03:00:00Z', 'HEAD');
