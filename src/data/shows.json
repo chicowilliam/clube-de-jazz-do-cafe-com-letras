@@ -2182,6 +2182,760 @@
       "formation": [],
       "source_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
       "escola": true
+    },
+    {
+      "id": 2701121,
+      "slug": "2027-01-12-happy-feet-jazz-band",
+      "date": "2027-01-12",
+      "weekday": "Terça",
+      "title": "Happy Feet Jazz Band",
+      "subtitle": "",
+      "tags": [
+        "Jazz",
+        "Swing"
+      ],
+      "categories": [
+        "jazz"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 30"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 15"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132038",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-12-happy-feet-jazz-band.jpg",
+      "description": [
+        "Durante as décadas de 30, 40 e 50, o mundo dançava e curtia o jazz e a música popular americana. Era o que se ouvia nos bailes, nas rádios, nos filmes, nas vitrolas e nos bares. Nomes como Louis Armstrong, Frank Sinatra, Nat King Cole, Bing Crosby, Ella Fitzgerald, Billie Holiday, Duke Ellington e Louis Prima eram as grandes estrelas.",
+        "Este é o estilo da banda mineira Happy Feet Jazz Band. Formada em 2008, a banda tem levado a energia e o clima da época a várias cidades brasileiras desde então. Com um repertório amplo, o grupo toca tanto músicas suaves para se ouvir e emocionar, quanto músicas alegres e vibrantes para se dançar.",
+        "Sua versatilidade a torna uma banda ideal para vários tipos de eventos, seja um jantar, uma festa de casamento ou apresentações em teatros e praças públicas, como aconteceu no festival “I Love Jazz”, quando tocou para milhares de pessoas com grande sucesso."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132038",
+      "escola": false
+    },
+    {
+      "id": 2701131,
+      "slug": "2027-01-13-juarez-moreira-trio",
+      "date": "2027-01-13",
+      "weekday": "Quarta",
+      "title": "Juarez Moreira Trio",
+      "subtitle": "Jazz e Vinhos (Rolha Free)",
+      "tags": [
+        "Música Instrumental Brasileira",
+        "Jazz"
+      ],
+      "categories": [
+        "instrumental",
+        "minas"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132039",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-13-juarez-moreira-trio.jpg",
+      "description": [
+        "A música entrou muito cedo na vida de Juarez Moreira, mineiro de Guanhães. Por influência do pai, desde criança ouvia discos de jazz, de bossa nova e de música brasileira produzida nos anos 1950. Autodidata, começou a tocar violão aos 12 anos. Na universidade, cursou Engenharia Civil, mas abandonou o curso no último ano para se dedicar exclusivamente à música.",
+        "Violonista, guitarrista, compositor e arranjador, Juarez é reconhecido como um dos maiores talentos do violão brasileiro. Com extensa trajetória na música instrumental, apresentou-se ao lado de grandes nomes da música brasileira, como Egberto Gismonti, Ivan Lins, Milton Nascimento, Yamandu Costa, Naná Vasconcelos, Wagner Tiso, Toninho Horta, Maria Bethânia e Gal Costa, entre outros.",
+        "É autor de clássicos da música brasileira, como “Diamantina” (gravada como “Diamond Land” no primeiro disco internacional de Toninho Horta), “Baião Barroco”, “Bom Dia” e “Valsa pra Maria”.",
+        "Nos últimos anos, realizou inúmeras apresentações, bem recebidas por público e crítica, em países como Estados Unidos, França, Venezuela, Portugal, Itália, Suíça, Finlândia e Argentina, e em teatros como o Lincoln Center (NY).",
+        "No Brasil, tem se apresentado com shows e masterclasses nos principais festivais de música instrumental: Free Jazz (RJ), I Love Jazz (BH, RJ e SP), Joinville Jazz Festival (SC), Instrumental Sesc Brasil (SP), Tudo é Jazz (Ouro Preto, MG), MIMO (Ouro Preto, MG), Festa da Música (BH), Música no Museu (BH) e Festival Internacional de Violão (BH), entre vários outros.",
+        "Jazz e Vinhos: nas quartas-feiras não cobramos rolha. Traga o seu vinho."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132039",
+      "escola": false
+    },
+    {
+      "id": 2701141,
+      "slug": "2027-01-14-vinicius-mendes-quarteto",
+      "date": "2027-01-14",
+      "weekday": "Quinta",
+      "title": "Vinícius Mendes Quarteto",
+      "subtitle": "Aretha Franklin, Marvin Gaye e outros ídolos do Rhythm and Blues",
+      "tags": [
+        "R&B",
+        "Jazz"
+      ],
+      "categories": [
+        "jazz"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:30"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132040",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-14-vinicius-mendes-quarteto.jpg",
+      "description": [
+        "O R&B (rhythm and blues) é um gênero que surgiu nos anos 1940, misturando jazz, gospel e blues, e que, depois de criado, fez o caminho inverso, influenciando as suas próprias bases.",
+        "O rhythm and blues é um gênero majoritariamente cancionista, mas mantém uma estrutura e uma estética que dialogam com o jazz e a improvisação.",
+        "Marvin Gaye, Aretha Franklin e outros foram gravados por muitos jazzistas, que incorporaram a esse gênero da canção a improvisação e a liberdade criativa do jazz. É esse repertório que o Vinícius Mendes Quarteto traz ao Clube."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132040",
+      "escola": false
+    },
+    {
+      "id": 2701151,
+      "slug": "2027-01-15-thunder-blues-in-a-tarantino-experience",
+      "date": "2027-01-15",
+      "weekday": "Sexta",
+      "title": "Thunder Blues in a Tarantino Experience",
+      "subtitle": "",
+      "tags": [
+        "Blues",
+        "Rock",
+        "Cinema"
+      ],
+      "categories": [
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132041",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-15-thunder-blues-in-a-tarantino-experience.jpg",
+      "description": [
+        "Quentin Tarantino faz da trilha sonora um dos elementos mais marcantes de sua linguagem cinematográfica. Em seus filmes, a música assume um papel central na construção de cenas e personagens. É dessa forma de contar histórias, por meio da música, que nasce Thunder Blues in a Tarantino Experience.",
+        "Thunder Blues in a Tarantino Experience reúne um repertório inspirado no universo cinematográfico de Quentin Tarantino. A partir dessas trilhas sonoras, cinema e música se encontram no palco, dando forma a um espetáculo que traduz a identidade da Thunder Blues.",
+        "O repertório reúne clássicos que ajudaram a construir o universo cinematográfico de Quentin Tarantino. Canções que ultrapassaram as telas e continuam conquistando novas gerações.",
+        "Figurinos inspirados nos personagens de Quentin Tarantino e interpretações que preservam a essência das trilhas sonoras definem a linguagem visual e musical do espetáculo.",
+        "Resultado de uma proposta artística inédita, Thunder Blues in a Tarantino Experience traduz a personalidade artística da Thunder Blues. A trajetória da banda, construída por músicos experientes, aliada à presença de palco, às interpretações marcantes e à sua identidade musical, dá forma a um espetáculo autoral que transforma a força da música no cinema em uma experiência ao vivo."
+      ],
+      "formation": [
+        {
+          "name": "Vito",
+          "role": "voz, saxofone e flauta"
+        },
+        {
+          "name": "Rafa Fernandez",
+          "role": "guitarra"
+        },
+        {
+          "name": "Fred Jamaica",
+          "role": "baixo"
+        },
+        {
+          "name": "Felipe Piva",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132041",
+      "escola": false
+    },
+    {
+      "id": 2701191,
+      "slug": "2027-01-19-bracher-quarteto",
+      "date": "2027-01-19",
+      "weekday": "Terça",
+      "title": "Bracher Quarteto",
+      "subtitle": "Homenagem a Steve Vai, Joe Satriani, Allan Holdsworth e Guthrie Govan",
+      "tags": [
+        "Jazz",
+        "Guitarra",
+        "Música Instrumental"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 30"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 15"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132042",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-19-bracher-quarteto.jpg",
+      "description": [
+        "Bracher é guitarrista, violonista, compositor e performer, com uma trajetória marcada pela música instrumental, pela improvisação e pela pesquisa das possibilidades expressivas da guitarra. A atuação artística transita pelo jazz, pela improvisação e pela experimentação sonora, reunindo pesquisa, criação e performance em uma abordagem marcada pela liberdade interpretativa e pelo domínio técnico do instrumento. Com Doutorado e Mestrado em Música – Performance Musical pela Universidade Federal de Minas Gerais (UFMG), Bracher desenvolveu pesquisa dedicada à improvisação idiomática no violão e na guitarra elétrica. A formação inclui Bacharelado e Licenciatura em Música pela UFMG, além de especializações em áreas relacionadas à performance, educação musical e neurociência.",
+        "Entre as publicações de Bracher estão “O Idiomatismo Composicional de Juarez Moreira no Álbum Riva e Transcrição Comentada de Quatro Peças”, dedicado à análise da linguagem composicional e instrumental de Juarez Moreira, e “Improvisação Idiomática no Violão e na Guitarra Elétrica: um estudo sobre memória, processamento e psicologia aplicada à improvisação”, publicação derivada da pesquisa de doutorado. A atuação artística inclui apresentações internacionais na Alemanha, Canadá e Paraguai, além de concertos e participações em festivais e importantes espaços culturais. Bracher também está presente em diversas gravações e em diferentes formações de música instrumental, desenvolvendo trabalhos que exploram a interação entre composição, improvisação e performance. Entre os projetos de destaque estão o Grupo Tríade Instrumental (GTI), dedicado à pesquisa e à prática da música instrumental e da improvisação; o Bracher Quarteto, formação voltada à interpretação de grandes obras da música instrumental; além de participações em projetos como Música Figurata, Orquestra Minas Barroca e Fantasma Analógico.",
+        "No show “Bracher Quarteto – Homenagem a Steve Vai, Joe Satriani, Allan Holdsworth e Guthrie Govan”, o quarteto revisita obras de quatro grandes referências da guitarra instrumental, explorando seus universos sonoros, recursos técnicos e linguagens de improvisação. O repertório reúne composição, virtuosismo, interação e liberdade interpretativa, valorizando tanto a identidade das obras quanto a criação musical. No palco, Bracher apresenta uma performance que combina técnica, espontaneidade e pesquisa musical, transitando por diferentes linguagens da música instrumental e explorando a guitarra como instrumento de criação, interação e improvisação. O resultado é uma experiência musical dinâmica e sofisticada, construída no diálogo entre as pessoas musicistas e o público."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132042",
+      "escola": false
+    },
+    {
+      "id": 2701201,
+      "slug": "2027-01-20-magno-alexandre-quarteto",
+      "date": "2027-01-20",
+      "weekday": "Quarta",
+      "title": "Magno Alexandre Quarteto",
+      "subtitle": "Standards de Jazz · Jazz e Vinhos (Rolha Free)",
+      "tags": [
+        "Jazz",
+        "Standards"
+      ],
+      "categories": [
+        "jazz",
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132043",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-20-magno-alexandre-quarteto.jpg",
+      "description": [
+        "Magno Alexandre é guitarrista, compositor e arranjador, natural de Belo Horizonte, com dois álbuns premiados. Em 2005, venceu o Prêmio BDMG Instrumental de melhor álbum com Maracatuaba. Em 2016, lançou o seu segundo trabalho autoral, o álbum Marajó, gravado em Nova York, com a participação do pianista americano Mike Eckroth.",
+        "O guitarrista mineiro apresenta standards do jazz e da música brasileira. O show promete muita improvisação, inspirada em compositores como Miles Davis e Tom Jobim.",
+        "Jazz e Vinhos: nas quartas-feiras não cobramos rolha. Traga o seu vinho."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132043",
+      "escola": false
+    },
+    {
+      "id": 2701211,
+      "slug": "2027-01-21-o-clube",
+      "date": "2027-01-21",
+      "weekday": "Quinta",
+      "title": "O Clube",
+      "subtitle": "A banda original do Lô Borges",
+      "tags": [
+        "Clube da Esquina",
+        "MPB"
+      ],
+      "categories": [
+        "minas"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:30"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132044",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-21-o-clube.jpg",
+      "description": [
+        "O Clube no Clube de Jazz é um projeto musical dedicado à execução fiel da obra do Clube da Esquina, apresentada ao vivo com rigor estético e respeito às gravações originais que marcaram a história da música brasileira.",
+        "Partindo do entendimento de que essas canções têm arranjos, atmosferas e linguagens muito específicas, o grupo base de O Clube se dedica à reprodução cuidadosa do repertório, preservando formas, andamentos, harmonias, timbres e dinâmicas que constituem a identidade sonora do Clube da Esquina. Trata-se de um trabalho de escuta profunda e compromisso musical, no qual cada detalhe é parte essencial da obra.",
+        "A cada apresentação, um solista convidado se integra ao grupo formado por Rodrigo Borges, Felipe Fantoni e Pingo Ballona, ocupando espaços previamente definidos dentro dos arranjos. Esses momentos de destaque individual do solista convidado funcionam como comentários musicais, ampliando a escuta sem romper a fidelidade ao repertório. O encontro entre o grupo base e o convidado confere singularidade a cada apresentação, mantendo o equilíbrio entre preservação e presença.",
+        "Realizado no Clube de Jazz do Café com Letras, em Belo Horizonte, cidade onde essa música nasceu, O Clube reafirma a importância do repertório do Clube da Esquina como patrimônio vivo, celebrado com respeito, precisão e sensibilidade, em diálogo direto com o público contemporâneo."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132044",
+      "escola": false
+    },
+    {
+      "id": 2701221,
+      "slug": "2027-01-22-blues-night-black-dogs",
+      "date": "2027-01-22",
+      "weekday": "Sexta",
+      "title": "Blues Night: Black Dogs",
+      "subtitle": "",
+      "tags": [
+        "Blues"
+      ],
+      "categories": [
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132045",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-22-blues-night-black-dogs.jpg",
+      "description": [
+        "Com mais de 25 anos de carreira, Alexandre da Mata é guitarrista, produtor e compositor, reconhecido por sua técnica e por seu estilo único. Ao lado de Irene Dias (vocal), Danilo Temponi (bateria), Cinara Motta (baixo) e Sandro Veríssimo (teclado), já levou o blues brasileiro a palcos nacionais e internacionais.",
+        "A banda tem no currículo apresentações marcantes, como o XVII Santa Maria Blues, nos Açores, onde dividiu o palco com Eric Gales e Pat Cohen, e o Porto Blues Fest, ambos em Portugal. Entre os destaques estão também shows ao lado de Chris Slade (AC/DC), Harvey Dalton Arnold (The Outlaws), JJ Jackson e outros grandes nomes.",
+        "Prepare-se para uma noite inesquecível de blues de alta qualidade!"
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132045",
+      "escola": false
+    },
+    {
+      "id": 2701231,
+      "slug": "2027-01-23-chico-amaral-quarteto",
+      "date": "2027-01-23",
+      "weekday": "Sábado",
+      "title": "Chico Amaral Quarteto",
+      "subtitle": "",
+      "tags": [
+        "Jazz",
+        "Música Instrumental"
+      ],
+      "categories": [
+        "jazz",
+        "instrumental",
+        "minas"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132046",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-23-chico-amaral-quarteto.jpg",
+      "description": [
+        "Nascido em Belo Horizonte, Chico Amaral é saxofonista e letrista. Trabalhou em muitos álbuns com o Skank e assinou parcerias também com Milton Nascimento, Ed Motta, Lô Borges, Beto Guedes, Erasmo Carlos, Juarez Moreira e vários outros.",
+        "O quarteto, formado por Chico Amaral (sax), Magno Alexandre (guitarra), Enéias Xavier (baixo acústico) e Lincoln Cheib (bateria), apresenta músicas de compositores como Thelonious Monk, Chick Corea, Wayne Shorter, John Coltrane, Joe Henderson, Milton Nascimento, Tom Jobim e Oscar Castro-Neves, entre outros, além de composições próprias.",
+        "A proposta é uma apresentação instrumental que contemple a arte da improvisação e o diálogo criativo entre os músicos."
+      ],
+      "formation": [
+        {
+          "name": "Chico Amaral",
+          "role": "sax"
+        },
+        {
+          "name": "Magno Alexandre",
+          "role": "guitarra"
+        },
+        {
+          "name": "Enéias Xavier",
+          "role": "baixo acústico"
+        },
+        {
+          "name": "Lincoln Cheib",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132046",
+      "escola": false
+    },
+    {
+      "id": 2701271,
+      "slug": "2027-01-27-thais-moreira",
+      "date": "2027-01-27",
+      "weekday": "Quarta",
+      "title": "Thais Moreira",
+      "subtitle": "Divas do Soul",
+      "tags": [
+        "Soul",
+        "Vocal"
+      ],
+      "categories": [
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132047",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-27-thais-moreira.jpg",
+      "description": [
+        "O show Divas do Soul é uma viagem afetiva pelo mapa da música negra feminina. Nesta homenagem, Thais Moreira revisita vozes que ajudaram a definir épocas inteiras: Nina Simone, Anita Baker, Tina Turner, Aretha Franklin, Diana Ross, Whitney Houston e Etta James. Cada uma, a seu modo, virou bússola para intérpretes do mundo inteiro.",
+        "No palco, Thais costura o drama elegante de Nina, o romantismo de Anita, a fúria elétrica de Tina e o poder divino de Aretha. O resultado é um espetáculo que não tenta reinventar mitos, apenas mantê-los acesos. Divas do Soul lembra, com classe e calor, que essas vozes não pertencem ao passado: continuam moldando o futuro."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132047",
+      "escola": false
+    },
+    {
+      "id": 2701301,
+      "slug": "2027-01-30-abreu-project",
+      "date": "2027-01-30",
+      "weekday": "Sábado",
+      "title": "Abreu Project",
+      "subtitle": "Video Game Jazz",
+      "tags": [
+        "Video Game",
+        "Jazz"
+      ],
+      "categories": [
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132048",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-30-abreu-project.jpg",
+      "description": [
+        "O projeto foi criado em 2006, a partir de uma pesquisa sobre músicas de jogos, que reúnem composições de grande significado e ainda pouco exploradas. A ideia é mostrar a qualidade musical dos games no som de instrumentos acústicos. Com postura profissional e uma musicalidade inédita, o grupo usa instrumentos variados, como marimba, trombone, flauta e sintetizador, que dão novas texturas e cores às músicas e chamam a atenção para as linhas musicais do trabalho.",
+        "Desde o início de 2007, a banda se apresenta em Belo Horizonte, em eventos de cultura japonesa, casas de shows alternativas, teatros e eventos temáticos de tecnologia e cultura nerd, e também em estados como Santa Catarina, Rio de Janeiro, Espírito Santo e São Paulo.",
+        "A banda participou de programas de televisão, como o Diverso, da Rede Minas, e duas vezes do Caleidoscópio, da TV Horizonte. Em 2009, tocou no Video Games Live, o maior evento de game music do mundo, produzido por Tommy Tallarico, compositor renomado de games. Também se apresentou duas vezes no Simpósio Brasileiro de Games, no Rio de Janeiro e em Belo Horizonte. Em 2010, tocou no Game Music Brasil, na Campus Party, em São Paulo; em 2017, de novo na Campus Party, no Expominas; e, em 2022, no Vale dos Inconfidentes, em Ouro Preto. A banda tem seis discos lançados nas plataformas digitais."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132048",
+      "escola": false
+    },
+    {
+      "id": 2701261,
+      "slug": "2027-01-26-almin-bah",
+      "date": "2027-01-26",
+      "weekday": "Terça",
+      "title": "Almin Bah",
+      "subtitle": "Salve a Força dos Meus!",
+      "tags": [
+        "Música Instrumental Mineira"
+      ],
+      "categories": [
+        "instrumental",
+        "minas"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 20"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 10"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132049",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-26-almin-bah.jpg",
+      "description": [
+        "No concerto Salve a Força dos Meus!, Almin Bah busca valorizar a produção artística e a memória musical de Minas Gerais por meio da música instrumental.",
+        "O concerto destaca compositores negros, incluindo obras autorais do próprio artista, e evidencia a contribuição fundamental desses artistas para a construção da identidade musical global. Ao apresentar esse repertório, Almin reafirma a importância de reconhecer e difundir trajetórias que historicamente receberam pouca visibilidade, fortalecendo o patrimônio cultural do estado.",
+        "Como músico negro, Almin entende sua atuação artística como uma forma de celebrar, preservar e ampliar o legado desses compositores, promovendo reflexões sobre pertencimento, representatividade e diversidade na música instrumental. Dessa forma, a proposta contribui para a valorização da cultura mineira e amplia o diálogo entre tradição, criação contemporânea e identidade cultural."
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132049",
+      "escola": false
+    },
+    {
+      "id": 2701281,
+      "slug": "2027-01-28-livia-itaborahy",
+      "date": "2027-01-28",
+      "weekday": "Quinta",
+      "title": "Lívia Itaborahy",
+      "subtitle": "Boleros",
+      "tags": [
+        "Bolero",
+        "Música Latino-Americana",
+        "Vocal"
+      ],
+      "categories": [
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:30"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132050",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-28-livia-itaborahy.jpg",
+      "description": [
+        "A cantora Lívia Itaborahy apresenta um show de boleros, acompanhada por um trio de músicos de excelência. Com repertório cuidadosamente selecionado, a apresentação traz clássicos do gênero, como “Sabor a Mí”, “Bésame Mucho” e “El Reloj”.",
+        "Com formação em canto lírico pela Fundação Clóvis Salgado e mestrado em Performance do Canto Latino-Americano pela UFMG, Lívia tem uma carreira sólida. Em 2013, foi selecionada como intérprete pelo edital do projeto Elas de Minas e, no ano seguinte, participou do programa The Voice Brasil, interpretando a canção “Vieste”, de Ivan Lins.",
+        "Em 2016, passou uma temporada de investigação na Argentina, onde cursou disciplinas como tango e ritmos latino-americanos. Em 2018, foi selecionada pelo edital do Sarau Minas Tênis Clube para interpretar Ivan Lins.",
+        "Lívia atuou como intérprete convidada do programa de fados e clássicos da música brasileira da Orquestra Ouro Preto e no elenco principal da companhia El Abrazo Tango, em apresentações como cantora de tango com orquestra ao vivo por todo o país. Além disso, circula com o show Soy Sosa – Um Tributo a Mercedes Sosa.",
+        "Não perca esta oportunidade única de se emocionar com as canções mais românticas da América Latina!"
+      ],
+      "formation": [],
+      "source_url": "https://bileto.sympla.com.br/event/132050",
+      "escola": false
+    },
+    {
+      "id": 2701280,
+      "slug": "2027-01-28-ensaio-aberto-livia-itaborahy",
+      "date": "2027-01-28",
+      "weekday": "Quinta",
+      "title": "Ensaio aberto com Lívia Itaborahy",
+      "subtitle": "Escola do Jazz · entrada gratuita",
+      "tags": [
+        "Educativo",
+        "Ensaio aberto"
+      ],
+      "categories": [
+        "escola"
+      ],
+      "times": [
+        {
+          "label": "Ensaio aberto",
+          "value": "19:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Entrada",
+          "value": "gratuita"
+        }
+      ],
+      "tickets_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
+      "tickets_label": "Entrada gratuita",
+      "tickets_note": "Sem venda de ingressos: é só chegar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-28-ensaio-livia-itaborahy.jpg",
+      "description": [
+        "Nesta quinta, 28/01, às 19h, o Clube de Jazz abre a passagem de som de Lívia Itaborahy ao público. É o ensaio aberto que antecede o show Boleros, às 20h30, dentro da programação da Escola do Jazz.",
+        "Entrada gratuita. O público acompanha de perto como uma banda prepara o show: ajuste de som, conversa entre os músicos, repertório e arranjos.",
+        "Lívia Itaborahy",
+        "Com formação em canto lírico pela Fundação Clóvis Salgado e mestrado em Performance do Canto Latino-Americano pela UFMG, Lívia participou do programa The Voice Brasil e integrou o elenco principal da companhia El Abrazo Tango, além de circular com o show Soy Sosa – Um Tributo a Mercedes Sosa.",
+        "Escola do Jazz",
+        "A Escola do Jazz é o programa educativo do Clube de Jazz do Café com Letras. Ele reúne apresentações de escolas de música, ensaios abertos, masterclasses e encontros com músicos, e abre o palco do Clube para quem está aprendendo e para quem ensina. É a ponte do Clube com a educação, por meio da música.",
+        "Ensaios abertos são uma porta de entrada para músicos, técnicos de som, diretores de palco, produtores culturais e para quem quer entender a música por dentro."
+      ],
+      "formation": [],
+      "source_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
+      "escola": true
     }
   ],
   "avisos": [
