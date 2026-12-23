@@ -2429,6 +2429,78 @@
       "escola": false
     },
     {
+      "id": 2701161,
+      "slug": "2027-01-16-luisa-borges-canta-norah-jones",
+      "date": "2027-01-16",
+      "weekday": "Sábado",
+      "title": "Luisa Borges canta Norah Jones",
+      "subtitle": "",
+      "tags": [
+        "Jazz",
+        "Vocal"
+      ],
+      "categories": [
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132010",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "",
+      "image": "/assets/img/shows/2027-01-16-luisa-borges-canta-norah-jones.jpg",
+      "description": [
+        "Norah Jones é uma cantora norte-americana que se lançou em 2002 e se tornou um fenômeno global ao ganhar cinco Grammys com o álbum de estreia, “Come Away With Me”. Desde então, construiu uma carreira e uma discografia ricas e diversas, com influências do blues, do jazz, do folk e do country norte-americanos. Sua voz suave e única marcou sucessos como “Don’t Know Why”, “Come Away With Me” e “What Am I To You”.",
+        "O show “Luisa Borges canta Norah Jones” é um passeio pelos álbuns da cantora ao longo de mais de 20 anos de carreira, com as diferentes fases e os gêneros que ela explorou. A noite traz novas interpretações das músicas de Norah Jones na voz de Luisa Borges, carregada de emoção, que une delicadeza, cor e força no timbre.",
+        "Ao lado dela estão o pianista Evan Megaro, com arranjos e improvisos que surpreendem pela originalidade e pela espontaneidade; Samy Erick, que usa a fluência no violão e na guitarra para criar paisagens e ornamentos sonoros; Yan Vasconcellos, com o baixo versado em jazz, que constrói a base da banda; e o renomado Lincoln Cheib, que transborda vida e espírito nos ritmos que cria na bateria."
+      ],
+      "formation": [
+        {
+          "name": "Luisa Borges",
+          "role": "voz"
+        },
+        {
+          "name": "Evan Megaro",
+          "role": "piano"
+        },
+        {
+          "name": "Samy Erick",
+          "role": "violão e guitarra"
+        },
+        {
+          "name": "Yan Vasconcellos",
+          "role": "baixo"
+        },
+        {
+          "name": "Lincoln Cheib",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132010",
+      "escola": false
+    },
+    {
       "id": 2701191,
       "slug": "2027-01-19-bracher-quarteto",
       "date": "2027-01-19",
