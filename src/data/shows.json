@@ -2095,7 +2095,24 @@
         "O quarteto de Vinícius Mendes executará na íntegra esse álbum, além de tocar também uma faixa do recente álbum póstumo Both Directions e algumas outras músicas da fase modal de John Coltrane.",
         "Jazz e Vinhos: nas quartas-feiras não cobramos rolha. Traga o seu vinho."
       ],
-      "formation": [],
+      "formation": [
+        {
+          "name": "Vinícius Mendes",
+          "role": "saxofones e flauta"
+        },
+        {
+          "name": "Igor Neves",
+          "role": "piano"
+        },
+        {
+          "name": "Pablo Souza",
+          "role": "baixo acústico"
+        },
+        {
+          "name": "André Limão Queiroz",
+          "role": "bateria"
+        }
+      ],
       "source_url": "https://bileto.sympla.com.br/event/130016",
       "escola": false
     },
