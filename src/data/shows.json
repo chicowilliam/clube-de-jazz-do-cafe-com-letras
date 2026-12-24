@@ -2605,58 +2605,6 @@
       "escola": false
     },
     {
-      "id": 2701211,
-      "slug": "2027-01-21-o-clube",
-      "date": "2027-01-21",
-      "weekday": "Quinta",
-      "title": "O Clube",
-      "subtitle": "A banda original do Lô Borges",
-      "tags": [
-        "Clube da Esquina",
-        "MPB"
-      ],
-      "categories": [
-        "minas"
-      ],
-      "times": [
-        {
-          "label": "Abertura da casa",
-          "value": "19:00"
-        },
-        {
-          "label": "Primeiro Set",
-          "value": "20:30"
-        },
-        {
-          "label": "Segundo Set",
-          "value": "22:00"
-        }
-      ],
-      "prices": [
-        {
-          "label": "Área Interna",
-          "value": "R$ 40"
-        },
-        {
-          "label": "Área Externa",
-          "value": "R$ 20"
-        }
-      ],
-      "tickets_url": "https://bileto.sympla.com.br/event/132044",
-      "tickets_label": "Garanta seu lugar",
-      "youtube": "",
-      "image": "/assets/img/shows/2027-01-21-o-clube.jpg",
-      "description": [
-        "O Clube no Clube de Jazz é um projeto musical dedicado à execução fiel da obra do Clube da Esquina, apresentada ao vivo com rigor estético e respeito às gravações originais que marcaram a história da música brasileira.",
-        "Partindo do entendimento de que essas canções têm arranjos, atmosferas e linguagens muito específicas, o grupo base de O Clube se dedica à reprodução cuidadosa do repertório, preservando formas, andamentos, harmonias, timbres e dinâmicas que constituem a identidade sonora do Clube da Esquina. Trata-se de um trabalho de escuta profunda e compromisso musical, no qual cada detalhe é parte essencial da obra.",
-        "A cada apresentação, um solista convidado se integra ao grupo base, ocupando espaços previamente definidos dentro dos arranjos. Esses momentos de destaque individual do solista convidado funcionam como comentários musicais, ampliando a escuta sem romper a fidelidade ao repertório. O encontro entre o grupo base e o convidado confere singularidade a cada apresentação, mantendo o equilíbrio entre preservação e presença.",
-        "Realizado no Clube de Jazz do Café com Letras, em Belo Horizonte, cidade onde essa música nasceu, O Clube reafirma a importância do repertório do Clube da Esquina como patrimônio vivo, celebrado com respeito, precisão e sensibilidade, em diálogo direto com o público contemporâneo."
-      ],
-      "formation": [],
-      "source_url": "https://bileto.sympla.com.br/event/132044",
-      "escola": false
-    },
-    {
       "id": 2701221,
       "slug": "2027-01-22-blues-night-black-dogs",
       "date": "2027-01-22",
