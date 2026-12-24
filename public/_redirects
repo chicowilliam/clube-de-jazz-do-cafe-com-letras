@@ -12,3 +12,6 @@
 /amigos/       /amigos-do-clube/  301
 /menu          /cardapio/        301
 /menu/         /cardapio/        301
+# Show cancelado: leva quem tem o link antigo para a agenda (302, pois pode ser remarcado).
+/shows/2027-01-21-o-clube    /agenda/    302
+/shows/2027-01-21-o-clube/   /agenda/    302
