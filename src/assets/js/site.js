@@ -15,6 +15,7 @@
   function topoInteligente() {
     var topo = document.querySelector('.topo');
     if (!topo) return;
+    var cardapio = document.querySelector('.cardapio__nav');
     var hero = topo.classList.contains('topo--sobre') && document.querySelector('.abertura');
     var desktop = window.matchMedia('(min-width: 900px)');
     var hover = window.matchMedia('(hover: hover)');
@@ -72,7 +73,7 @@
           return;
         }
         referencia = Math.max(referencia, atual);
-        if (topo.classList.contains('topo--amigos')) {
+        if (cardapio || topo.classList.contains('topo--amigos')) {
           clearTimeout(repouso);
           repouso = setTimeout(mostrar, 3500);
         }
@@ -282,13 +283,15 @@
   }
 
   /* 4. Abas do cardápio ------------------------------------------------ */
-  function initTabs() {
+  function initTabs(controleTopo) {
     var navigation = document.querySelector('.cardapio__nav');
-    if (!navigation) return;
+    if (!navigation || !controleTopo) return;
+    var topo = document.querySelector('.topo');
+    var raiz = document.documentElement;
     var list = navigation.querySelector('[role="tablist"]');
     var tabs = $$('[data-tab]', list);
     var indices = $$('[data-indice]', navigation);
-    var keyAtual, indice, categorias, secoes, observador, linha, ativo, destino, timer;
+    var keyAtual, indice, categorias, secoes, observador, linha, ativo, destino;
 
     function destaca(link) {
       if (ativo === link) return;
@@ -304,19 +307,17 @@
     function sincroniza() {
       var atual = 0;
       secoes.forEach(function (secao, i) { if (secao.getBoundingClientRect().top <= linha) atual = i; });
-      if (!destino || categorias[atual] === destino) {
-        if (destino) encerraNavegacao();
-        else destaca(categorias[atual]);
-      }
+      if (!destino) destaca(categorias[atual]);
     }
     function encerraNavegacao() {
-      clearTimeout(timer);
       destino = null;
       sincroniza();
     }
     function observa() {
       if (observador) observador.disconnect();
-      linha = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
+      raiz.style.setProperty('--altura-navbar', topo.offsetHeight + 'px');
+      raiz.style.setProperty('--altura-filtros', navigation.offsetHeight + 'px');
+      linha = parseFloat(getComputedStyle(raiz).scrollPaddingTop) + 2;
       if ('IntersectionObserver' in window) {
         var fim = Math.max(0, document.documentElement.clientHeight - linha);
         observador = new IntersectionObserver(sincroniza, { rootMargin: '-' + (linha - 1) + 'px 0px -' + fim + 'px' });
@@ -340,27 +341,33 @@
       });
       if (!mudou) return;
       keyAtual = key;
-      clearTimeout(timer);
       destino = null;
       indices.forEach(function (nav) { nav.hidden = nav.dataset.indice !== key; });
       indice = indices.find(function (nav) { return !nav.hidden; });
       categorias = $$('a', indice);
       secoes = categorias.map(function (link) { return document.getElementById(link.hash.slice(1)).closest('section'); });
       navigation.dataset.ativa = key;
-      if (fixo && animar) document.getElementById(key).scrollIntoView({ behavior: 'instant' });
       observa();
+      if (fixo && animar) document.getElementById(key).scrollIntoView({ behavior: 'instant' });
+      sincroniza();
     }
     indices.forEach(function (nav) {
       nav.addEventListener('click', function (e) {
         var link = e.target.closest('a');
         if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        clearTimeout(timer);
+        controleTopo.iniciarAncora(encerraNavegacao);
         destino = link;
         destaca(link);
-        timer = setTimeout(encerraNavegacao, 1200);
+
       });
     });
-    document.addEventListener('scrollend', function () { if (destino) encerraNavegacao(); });
+    document.addEventListener('scrollend', controleTopo.encerrarAncora);
+    new MutationObserver(observa).observe(topo, { attributes: true, attributeFilter: ['data-topo'] });
+    if ('ResizeObserver' in window) {
+      var medidas = new ResizeObserver(observa);
+      medidas.observe(topo);
+      medidas.observe(navigation);
+    }
     window.addEventListener('resize', observa);
     tabs.forEach(function (t, i) {
       function ativa(tab, focus) {
@@ -688,7 +695,7 @@
     var controleTopo = topoInteligente();
     abertura();
     filtro();
-    initTabs();
+    initTabs(controleTopo);
     initAmigosNav(controleTopo);
     initForms();
     initShare();

@@ -608,11 +608,22 @@ button { font: inherit; color: inherit; }
 .cardapio .cabeca { margin-bottom: var(--s5); }
 .cardapio .cabeca .lead { color: var(--creme); line-height: 1.5; text-wrap: pretty; }
 html:has(.cardapio__nav[data-ativa]) {
-  --cardapio-topo: calc(65px + env(safe-area-inset-top));
-  scroll-padding-top: calc(var(--cardapio-topo) + 100px);
+  --motion-topo: 320ms;
+  --cardapio-topo: var(--altura-navbar, env(safe-area-inset-top));
+  scroll-padding-top: calc(var(--cardapio-topo) + var(--altura-filtros, 0px) + var(--s2));
+}
+html:has(.cardapio__nav[data-ativa]):has(.topo[data-topo="recolhido"]) {
+  --cardapio-topo: env(safe-area-inset-top);
+}
+/* O cabeçalho cobre o conteúdo até a borda dos filtros durante o deslizamento. */
+html:has(.cardapio__nav[data-ativa]) .topo[data-topo] { opacity: 1; }
+.cardapio__nav[data-ativa]::before {
+  content: ""; position: absolute; inset: auto 0 100%;
+  height: env(safe-area-inset-top); background: var(--fundo); pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.cardapio__nav[data-ativa]) { scroll-behavior: smooth; }
+  .cardapio__nav[data-ativa] { transition: top var(--motion-topo) var(--ease); }
 }
 .cardapio__nav { margin-bottom: var(--s5); }
 .cardapio__nav[data-ativa] {
