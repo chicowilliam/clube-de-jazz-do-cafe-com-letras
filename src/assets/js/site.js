@@ -714,3 +714,21 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+(function () {
+  var aviso = document.querySelector('.abertura__pausa');
+  if (!aviso) return;
+
+  // Meia-noite em America/Sao_Paulo.
+  var retorno = Date.parse('2027-01-11T00:00:00-03:00');
+  var timer;
+  function atualizarAviso() {
+    clearTimeout(timer);
+    var restante = retorno - Date.now();
+    aviso.hidden = restante <= 0;
+    if (restante > 0) timer = setTimeout(atualizarAviso, Math.min(restante, 86400000));
+  }
+  atualizarAviso();
+  window.addEventListener('pageshow', atualizarAviso);
+  document.addEventListener('visibilitychange', atualizarAviso);
+})();
