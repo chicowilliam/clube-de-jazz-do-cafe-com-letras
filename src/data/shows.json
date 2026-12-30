@@ -3038,6 +3038,140 @@
       "formation": [],
       "source_url": "https://clubedejazzdocafe.com/escola-do-jazz/",
       "escola": true
+    },
+    {
+      "id": 2701291,
+      "slug": "2027-01-29-djavan-jazz",
+      "date": "2027-01-29",
+      "weekday": "Sexta",
+      "title": "Djavan Jazz",
+      "subtitle": "Evan Megaro e Bárbara Barcellos Quarteto",
+      "tags": [
+        "Jazz",
+        "MPB",
+        "Vocal"
+      ],
+      "categories": [
+        "jazz",
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "21:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 40"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 20"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132293",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "LP28OVnIGVQ",
+      "image": "/assets/img/shows/2027-01-29-djavan-jazz.jpg",
+      "description": [
+        "Djavan Jazz reúne o pianista Evan Megaro e a cantora Bárbara Barcellos, em quarteto, numa noite dedicada à obra de Djavan em diálogo com a linguagem do jazz.",
+        "Cantor, compositor e violonista nascido em Maceió, Djavan criou uma das obras mais singulares da música brasileira, reconhecida pela sofisticação das harmonias, pela riqueza rítmica e pela poesia das letras. É um repertório que há décadas atrai músicos de jazz.",
+        "Cantora, compositora e instrumentista mineira, Bárbara Barcellos trabalhou com artistas como Milton Nascimento, Toninho Horta e Tavinho Moura. É autora dos álbuns “Ubuntu” e “Ancestral”, em que funde jazz, música brasileira e ritmos tradicionais.",
+        "Pianista de Nova Jérsei (EUA) radicado no Brasil, Evan Megaro é doutor em Performance Musical pela Universidade Federal de Minas Gerais e criador do selo Megaro Music. Apresenta música erudita, choro, jazz e MPB e é artista residente do Clube de Jazz do Café com Letras."
+      ],
+      "formation": [
+        {
+          "name": "Evan Megaro",
+          "role": "piano"
+        },
+        {
+          "name": "Bárbara Barcellos",
+          "role": "voz"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132293",
+      "escola": false
+    },
+    {
+      "id": 2702231,
+      "slug": "2027-02-23-adele-por-izza",
+      "date": "2027-02-23",
+      "weekday": "Terça",
+      "title": "Adele por Izza",
+      "subtitle": "Grandes sucessos de Adele em versão jazz",
+      "tags": [
+        "Jazz",
+        "Pop",
+        "Vocal"
+      ],
+      "categories": [
+        "jazz",
+        "vocal"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:00"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "21:30"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 30"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 15"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132294",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "TliYHHQwPmk",
+      "image": "/assets/img/shows/2027-02-23-adele-por-izza.jpg",
+      "description": [
+        "Adele é uma das artistas mais marcantes da música pop contemporânea. Com canções que atravessam gerações e alcançam públicos ao redor do mundo, construiu um repertório reconhecido pela força das melodias e pela intensidade das interpretações.",
+        "Em “Adele por Izza”, as canções da artista britânica são conduzidas pela linguagem do jazz e pela expressividade cênica de Izza. Com uma abordagem vocal que combina domínio técnico, nuances interpretativas e intensidade emocional, a cantora explora as possibilidades melódicas, harmônicas e rítmicas desse repertório. Sua formação em teatro acrescenta uma dimensão cênica ao espetáculo, valorizando a narrativa e as emoções presentes em cada canção.",
+        "Os arranjos, desenvolvidos especialmente para o quarteto, incorporam elementos da linguagem jazzística, com novas harmonias, diferentes abordagens rítmicas, improvisações e interação entre os músicos. As canções ganham novos contornos sem perder a força melódica e emocional que as tornou tão especiais para o público.",
+        "O espetáculo propõe um encontro entre o universo pop de Adele e a linguagem de uma cantora com sólida trajetória no jazz, convidando o público a redescobrir grandes sucessos em uma experiência musical que une sofisticação, interpretação e emoção."
+      ],
+      "formation": [
+        {
+          "name": "Izza",
+          "role": "voz"
+        },
+        {
+          "name": "Evan Megaro",
+          "role": "piano"
+        },
+        {
+          "name": "Eneias Xavier",
+          "role": "contrabaixo"
+        },
+        {
+          "name": "André “Limão” Queiroz",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132294",
+      "escola": false
     }
   ],
   "avisos": [
