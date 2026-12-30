@@ -2605,6 +2605,71 @@
       "escola": false
     },
     {
+      "id": 2701211,
+      "slug": "2027-01-21-avec-trio",
+      "date": "2027-01-21",
+      "weekday": "Quinta",
+      "title": "Avec Trio",
+      "subtitle": "",
+      "tags": [
+        "Jazz",
+        "Música Instrumental Brasileira"
+      ],
+      "categories": [
+        "jazz",
+        "instrumental"
+      ],
+      "times": [
+        {
+          "label": "Abertura da casa",
+          "value": "19:00"
+        },
+        {
+          "label": "Primeiro Set",
+          "value": "20:30"
+        },
+        {
+          "label": "Segundo Set",
+          "value": "22:00"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Área Interna",
+          "value": "R$ 30"
+        },
+        {
+          "label": "Área Externa",
+          "value": "R$ 15"
+        }
+      ],
+      "tickets_url": "https://bileto.sympla.com.br/event/132289",
+      "tickets_label": "Garanta seu lugar",
+      "youtube": "BB03KxmCCHc",
+      "image": "/assets/img/shows/2027-01-21-avec-trio.jpg",
+      "description": [
+        "Formado por Felipe Continentino (bateria), Marcus Abjaud (piano) e Bruno Vellozo (contrabaixo), o Avec Trio é um encontro de longa data entre três músicos e compositores atuantes na cena musical brasileira. Há mais de dez anos, os integrantes compartilham palcos e projetos, acompanhando artistas como Wilson Sideral e Lorena Chaves, entre outros. A parceria, construída ao longo dos anos, ganha no trio um espaço próprio de criação, improvisação e diálogo musical.",
+        "O repertório reúne composições autorais dos três integrantes, explorando a interação entre piano, contrabaixo e bateria em um espetáculo que transita pela música instrumental com personalidade, liberdade e forte identidade brasileira. Cada músico traz a experiência de sua trajetória como compositor e líder de projetos próprios, fazendo do encontro uma celebração de diferentes vozes musicais e de uma amizade que já ultrapassa uma década.",
+        "Um show pensado para a escuta próxima, a espontaneidade e a riqueza dos encontros que fazem do jazz uma música viva."
+      ],
+      "formation": [
+        {
+          "name": "Marcus Abjaud",
+          "role": "piano"
+        },
+        {
+          "name": "Bruno Vellozo",
+          "role": "contrabaixo"
+        },
+        {
+          "name": "Felipe Continentino",
+          "role": "bateria"
+        }
+      ],
+      "source_url": "https://bileto.sympla.com.br/event/132289",
+      "escola": false
+    },
+    {
       "id": 2701221,
       "slug": "2027-01-22-blues-night-black-dogs",
       "date": "2027-01-22",
