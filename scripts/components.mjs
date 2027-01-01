@@ -110,7 +110,7 @@ const LOGO = '<img src="/assets/img/marca/logo-clube-de-jazz-branco.png" alt="Cl
 const MENU_ICON = '<svg class="menu-icone" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h22"/><path d="M2 13h22"/><path d="M2 19h22"/></svg>';
 export const chancela = () => `<div class="chancela"><span class="chancela__rotulo">Patrocínio</span>
   <a href="https://captamed.com.br" target="_blank" rel="noopener"><img src="/assets/img/patrocinio/captamed-branco.png" alt="CaptaMed" width="900" height="246"></a>
-  <a href="https://mipengenharia.com.br" target="_blank" rel="noopener"><img class="mip" src="/assets/img/patrocinio/grupo-mip-branco.png" alt="Grupo MIP" width="504" height="231"></a>
+  <a href="/amigos-do-clube/"><img class="amigos" src="/assets/img/patrocinio/amigos-do-clube-branco.png" alt="Amigos do Clube" width="900" height="215"></a>
 </div>`;
 
 export function topo(ativo, { home = false } = {}) {

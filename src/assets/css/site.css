@@ -261,8 +261,9 @@ button { font: inherit; color: inherit; }
 .chancela { display: flex; align-items: center; gap: var(--s3); color: var(--creme); }
 .chancela__rotulo { font-size: 12px; font-style: italic; line-height: 1; padding-right: var(--s3); border-right: 2px solid currentColor; align-self: stretch; display: flex; align-items: center; }
 .chancela img { height: 22px; width: auto; }
-.chancela img.mip { height: 26px; }
-@media (min-width: 900px) { .chancela img { height: 26px; } .chancela img.mip { height: 32px; } }
+.chancela img.amigos { height: 20px; margin-inline-start: var(--s2); }
+@media (min-width: 900px) { .chancela img { height: 26px; } .chancela img.amigos { height: 24px; } }
+@media (min-width: 1200px) and (max-width: 1279px) { .topo__chancela .chancela { gap: var(--s2); } .topo__chancela .chancela img.amigos { height: 18px; } }
 
 /* ---------- Barra inferior (celular) e menu ---------- */
 .dock {
@@ -991,7 +992,7 @@ input, textarea, select { scroll-margin-bottom: calc(var(--dock) + var(--s5)); }
   .nav a { padding-inline: 6px; white-space: nowrap; }
   .topo__chancela .chancela { gap: var(--s2); }
   .topo__chancela .chancela img { height: 18px; }
-  .topo__chancela .chancela img.mip { height: 22px; }
+  .topo__chancela .chancela img.amigos { height: 18px; }
 }
 
 /* Amigos do Clube: apoio por depósito direto */
